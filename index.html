@@ -878,7 +878,7 @@
         <!-- Facility Gallery Filter Controls -->
         <div class="reveal-3d flex flex-wrap items-center justify-center gap-2.5 mb-8" role="tablist" aria-label="Facility Gallery Filters">
           <button type="button" data-gallery-filter="all" aria-pressed="true" class="gallery-filter-btn choice-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/90 border border-sky-200 text-[#334155]">
-            All Spaces (5)
+            All Spaces (6)
           </button>
           <button type="button" data-gallery-filter="nutrition" aria-pressed="false" class="gallery-filter-btn choice-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/90 border border-sky-200 text-[#334155]">
             Kitchen &amp; Nutrition
@@ -893,13 +893,136 @@
 
         <!--
           FACILITY PHOTO SLOTS:
-          Each <img> carries a unique `data-photo-slot` attribute and an embedded styled clinical visual.
-          To replace any visual with a real center photograph later, simply replace the `src="..."` attribute on that <img>.
+          Verified Sahara center photos are placed first (`./photos/*.jpg`), followed by structured placeholder slots for Kitchen & Counseling Suite.
         -->
         <div id="facility-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
 
-          <!-- Photo Card 1: slot-kitchen-dining -->
-          <div class="facility-card reveal-3d tilt-3d-card glass-card rounded-3xl overflow-hidden flex flex-col active:scale-95" data-category="nutrition">
+          <!-- Photo Card 1 (Real Photo): slot-exterior -->
+          <div class="facility-card reveal-3d tilt-3d-card glass-card rounded-3xl overflow-hidden flex flex-col active:scale-95" data-category="therapy">
+            <div class="relative aspect-[16/10] bg-gradient-to-b from-sky-100/80 to-emerald-50/70 overflow-hidden">
+              <img
+                data-photo-slot="slot-exterior"
+                src="./photos/campus-exterior.jpg"
+                alt="Sahara Mental Health Care & De-Addiction Center Exterior Building at Koregaon Bhima, Pune"
+                class="w-full h-full object-contain"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#0284C7] text-[11px] font-bold shadow-sm border border-sky-100">
+                Center Building
+              </span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-[#059669]/90 text-white text-[10px] font-semibold backdrop-blur-sm">
+                Real Center Photo
+              </span>
+            </div>
+            <div class="p-5 sm:p-6 relative z-10 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
+                  Sahara Center Campus — Dingraj Wadi Phata, Pune–Nagar Road
+                </h3>
+                <p class="text-xs sm:text-sm text-[#334155] leading-relaxed mb-3">
+                  Multi-floor clinical facility at Dingraj Wadi Phata, Near SBI Bank, Koregaon Bhima, Pune – 412216, clearly marked along the Pune–Nagar Highway corridor.
+                </p>
+              </div>
+              <button type="button" data-focus-wing="1" class="inspect-3d-btn self-start text-xs font-bold text-[#0284C7] hover:underline">
+                View Highway &amp; SBI Turnoff in 3D ↑
+              </button>
+            </div>
+          </div>
+
+          <!-- Photo Card 2 (Real Photo): slot-wards -->
+          <div class="facility-card reveal-3d tilt-3d-card glass-card rounded-3xl overflow-hidden flex flex-col active:scale-95" data-category="living" style="--reveal-delay: 80ms;">
+            <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden">
+              <img
+                data-photo-slot="slot-wards"
+                src="./photos/doctor-rounds-ward.jpg"
+                alt="Doctor Clinical Rounds and Clean General Ward Hall at Sahara VyasanMukti Kendra"
+                class="w-full h-full object-cover object-top"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#0284C7] text-[11px] font-bold shadow-sm border border-sky-100">
+                Wards &amp; Medical Rounds
+              </span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-[#059669]/90 text-white text-[10px] font-semibold backdrop-blur-sm">
+                Real Center Photo
+              </span>
+            </div>
+            <div class="p-5 sm:p-6 relative z-10 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
+                  Daily Doctor Clinical Rounds &amp; Ventilated Wards
+                </h3>
+                <p class="text-xs sm:text-sm text-[#334155] leading-relaxed mb-3">
+                  Bright, airy ward corridors with numbered rooms, morning physician guidance, daily sanitization, and 24/7 attendant supervision.
+                </p>
+              </div>
+              <button type="button" data-focus-wing="3" class="inspect-3d-btn self-start text-xs font-bold text-[#0284C7] hover:underline">
+                View Wing in 3D Stage ↑
+              </button>
+            </div>
+          </div>
+
+          <!-- Photo Card 3 (Real Photo): slot-yoga -->
+          <div class="facility-card reveal-3d tilt-3d-card glass-card rounded-3xl overflow-hidden flex flex-col active:scale-95" data-category="therapy" style="--reveal-delay: 140ms;">
+            <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden">
+              <img
+                data-photo-slot="slot-yoga"
+                src="./photos/morning-yoga-hall.jpg"
+                alt="Morning Yoga, Stretching and Structured Daily Routine Hall at Sahara Kendra"
+                class="w-full h-full object-cover object-top"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#059669] text-[11px] font-bold shadow-sm border border-emerald-100">
+                Morning Yoga &amp; Routine
+              </span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-[#059669]/90 text-white text-[10px] font-semibold backdrop-blur-sm">
+                Real Center Photo
+              </span>
+            </div>
+            <div class="p-5 sm:p-6 relative z-10 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
+                  Morning Yoga, Meditation &amp; Daily Routine Hall
+                </h3>
+                <p class="text-xs sm:text-sm text-[#334155] leading-relaxed mb-3">
+                  Dedicated group exercise hall featuring Sahara’s wall-mounted daily routine chart for 6:00 AM stretching, prayer, and recovery therapy.
+                </p>
+              </div>
+              <button type="button" data-focus-wing="4" class="inspect-3d-btn self-start text-xs font-bold text-[#059669] hover:underline">
+                View Pavilion in 3D Stage ↑
+              </button>
+            </div>
+          </div>
+
+          <!-- Photo Card 4 (Real Photo): slot-recreation -->
+          <div class="facility-card reveal-3d tilt-3d-card glass-card rounded-3xl overflow-hidden flex flex-col active:scale-95" data-category="living" style="--reveal-delay: 200ms;">
+            <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden">
+              <img
+                data-photo-slot="slot-recreation"
+                src="./photos/recreation-tv-hall.jpg"
+                alt="Evening Television and Supervised Recreation Lounge at Sahara VyasanMukti Kendra"
+                class="w-full h-full object-cover object-center"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#0284C7] text-[11px] font-bold shadow-sm border border-sky-100">
+                Recreation &amp; Living
+              </span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-[#059669]/90 text-white text-[10px] font-semibold backdrop-blur-sm">
+                Real Center Photo
+              </span>
+            </div>
+            <div class="p-5 sm:p-6 relative z-10 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
+                  Evening Television &amp; Supervised Recreation Lounge
+                </h3>
+                <p class="text-xs sm:text-sm text-[#334155] leading-relaxed mb-3">
+                  Clean tiled common lounge with cross-ventilation and scheduled evening television &amp; group relaxation hours.
+                </p>
+              </div>
+              <button type="button" data-focus-wing="3" class="inspect-3d-btn self-start text-xs font-bold text-[#0284C7] hover:underline">
+                View Wing in 3D Stage ↑
+              </button>
+            </div>
+          </div>
+
+          <!-- Photo Card 5 (Slot Placeholder): slot-kitchen-dining -->
+          <div class="facility-card reveal-3d tilt-3d-card glass-card rounded-3xl overflow-hidden flex flex-col active:scale-95" data-category="nutrition" style="--reveal-delay: 260ms;">
             <div class="relative aspect-[16/10] bg-gradient-to-br from-emerald-50 to-sky-50 overflow-hidden">
               <img
                 data-photo-slot="slot-kitchen-dining"
@@ -929,39 +1052,8 @@
             </div>
           </div>
 
-          <!-- Photo Card 2: slot-wards -->
-          <div class="facility-card reveal-3d tilt-3d-card glass-card rounded-3xl overflow-hidden flex flex-col active:scale-95" data-category="living" style="--reveal-delay: 80ms;">
-            <div class="relative aspect-[16/10] bg-gradient-to-br from-sky-50 to-slate-50 overflow-hidden">
-              <img
-                data-photo-slot="slot-wards"
-                alt="Clean Ventilated Residential Wards and Safe Bedding"
-                class="w-full h-full object-cover"
-                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'%3E%3Cdefs%3E%3ClinearGradient id='bg2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23E0F2FE'/%3E%3Cstop offset='100%25' stop-color='%23F8FAFC'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='400' fill='url(%23bg2)'/%3E%3Crect x='48' y='44' width='544' height='220' rx='18' fill='%23FFFFFF' fill-opacity='0.9' stroke='%23BAE6FD' stroke-width='2'/%3E%3Crect x='84' y='72' width='120' height='64' rx='8' fill='%23E0F2FE' stroke='%237DD3FC' stroke-width='2'/%3E%3Crect x='436' y='72' width='120' height='64' rx='8' fill='%23E0F2FE' stroke='%237DD3FC' stroke-width='2'/%3E%3Crect x='84' y='162' width='200' height='74' rx='10' fill='%23F1F5F9' stroke='%230284C7' stroke-width='2'/%3E%3Crect x='96' y='172' width='56' height='26' rx='6' fill='%23FFFFFF' stroke='%23BAE6FD'/%3E%3Crect x='160' y='172' width='112' height='52' rx='6' fill='%23BAE6FD' fill-opacity='0.55'/%3E%3Crect x='356' y='162' width='200' height='74' rx='10' fill='%23F1F5F9' stroke='%230284C7' stroke-width='2'/%3E%3Crect x='368' y='172' width='56' height='26' rx='6' fill='%23FFFFFF' stroke='%23BAE6FD'/%3E%3Crect x='432' y='172' width='112' height='52' rx='6' fill='%23A7F3D0' fill-opacity='0.55'/%3E%3Crect x='110' y='294' width='420' height='58' rx='14' fill='%23FFFFFF' fill-opacity='0.94' stroke='%23BAE6FD' stroke-width='2'/%3E%3Ctext x='320' y='321' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='%230F172A'%3EVentilated Residential Wards%3C/text%3E%3Ctext x='320' y='342' text-anchor='middle' font-family='sans-serif' font-size='12' fill='%230284C7'%3EDaily Sanitization • Fresh Bedding • 24/7 Attendant Supervision%3C/text%3E%3C/svg%3E"
-              />
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#0284C7] text-[11px] font-bold shadow-sm border border-sky-100">
-                Wards &amp; Safety
-              </span>
-              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[10px] font-medium backdrop-blur-sm">
-                Slot: slot-wards
-              </span>
-            </div>
-            <div class="p-5 sm:p-6 relative z-10 flex-1 flex flex-col justify-between">
-              <div>
-                <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
-                  Clean, Ventilated Residential Wards &amp; Safe Bedding
-                </h3>
-                <p class="text-xs sm:text-sm text-[#334155] leading-relaxed mb-3">
-                  Airy, well-lit residential rooms with clean mattresses, sanitized washrooms, safe medical-observation layout, and round-the-clock nursing care.
-                </p>
-              </div>
-              <button type="button" data-focus-wing="3" class="inspect-3d-btn self-start text-xs font-bold text-[#0284C7] hover:underline">
-                View Wing in 3D Stage ↑
-              </button>
-            </div>
-          </div>
-
-          <!-- Photo Card 3: slot-counseling -->
-          <div class="facility-card reveal-3d tilt-3d-card glass-card rounded-3xl overflow-hidden flex flex-col active:scale-95" data-category="therapy" style="--reveal-delay: 140ms;">
+          <!-- Photo Card 6 (Slot Placeholder): slot-counseling -->
+          <div class="facility-card reveal-3d tilt-3d-card glass-card rounded-3xl overflow-hidden flex flex-col active:scale-95" data-category="therapy" style="--reveal-delay: 320ms;">
             <div class="relative aspect-[16/10] bg-gradient-to-br from-sky-50 to-emerald-50 overflow-hidden">
               <img
                 data-photo-slot="slot-counseling"
@@ -987,68 +1079,6 @@
               </div>
               <button type="button" data-focus-wing="4" class="inspect-3d-btn self-start text-xs font-bold text-[#0369A1] hover:underline">
                 View Suite in 3D Stage ↑
-              </button>
-            </div>
-          </div>
-
-          <!-- Photo Card 4: slot-yoga -->
-          <div class="facility-card reveal-3d tilt-3d-card glass-card rounded-3xl overflow-hidden flex flex-col active:scale-95" data-category="therapy" style="--reveal-delay: 200ms;">
-            <div class="relative aspect-[16/10] bg-gradient-to-br from-emerald-50 to-teal-50 overflow-hidden">
-              <img
-                data-photo-slot="slot-yoga"
-                alt="Morning Yoga, Meditation and Recreation Hall"
-                class="w-full h-full object-cover"
-                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'%3E%3Cdefs%3E%3ClinearGradient id='bg4' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ECFDF5'/%3E%3Cstop offset='100%25' stop-color='%23D1FAE5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='400' fill='url(%23bg4)'/%3E%3Crect x='48' y='44' width='544' height='220' rx='18' fill='%23FFFFFF' fill-opacity='0.9' stroke='%23A7F3D0' stroke-width='2'/%3E%3Ccircle cx='320' cy='112' r='34' fill='%23D1FAE5' stroke='%23059669' stroke-width='2.5'/%3E%3Cpath d='M320 92c10 12 10 28 0 40c-10-12-10-28 0-40z' fill='%23059669' fill-opacity='0.4'/%3E%3Crect x='110' y='190' width='115' height='36' rx='10' fill='%23BAE6FD' stroke='%230284C7' stroke-width='2'/%3E%3Crect x='262' y='190' width='115' height='36' rx='10' fill='%23A7F3D0' stroke='%23059669' stroke-width='2'/%3E%3Crect x='415' y='190' width='115' height='36' rx='10' fill='%23BAE6FD' stroke='%230284C7' stroke-width='2'/%3E%3Crect x='110' y='294' width='420' height='58' rx='14' fill='%23FFFFFF' fill-opacity='0.94' stroke='%23A7F3D0' stroke-width='2'/%3E%3Ctext x='320' y='321' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='%230F172A'%3EYoga, Meditation %26amp; Recreation Hall%3C/text%3E%3Ctext x='320' y='342' text-anchor='middle' font-family='sans-serif' font-size='12' fill='%23059669'%3EMorning Pranayama • Group Therapy • Mindful Recreation%3C/text%3E%3C/svg%3E"
-              />
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#059669] text-[11px] font-bold shadow-sm border border-emerald-100">
-                Mindfulness &amp; Group
-              </span>
-              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[10px] font-medium backdrop-blur-sm">
-                Slot: slot-yoga
-              </span>
-            </div>
-            <div class="p-5 sm:p-6 relative z-10 flex-1 flex flex-col justify-between">
-              <div>
-                <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
-                  Morning Yoga, Meditation &amp; Recreation Hall
-                </h3>
-                <p class="text-xs sm:text-sm text-[#334155] leading-relaxed mb-3">
-                  Dedicated morning hall for guided pranayama, prayer, group therapy sharing, indoor board games, and calm emotional grounding sessions.
-                </p>
-              </div>
-              <button type="button" data-focus-wing="4" class="inspect-3d-btn self-start text-xs font-bold text-[#059669] hover:underline">
-                View Pavilion in 3D Stage ↑
-              </button>
-            </div>
-          </div>
-
-          <!-- Photo Card 5: slot-exterior -->
-          <div class="facility-card reveal-3d tilt-3d-card glass-card rounded-3xl overflow-hidden flex flex-col md:col-span-2 lg:col-span-2 active:scale-95" data-category="therapy" style="--reveal-delay: 260ms;">
-            <div class="relative aspect-[16/10] lg:aspect-[21/9] bg-gradient-to-br from-sky-50 to-emerald-50 overflow-hidden">
-              <img
-                data-photo-slot="slot-exterior"
-                alt="Sahara Center Campus at Dingraj Wadi Phata, Pune-Nagar Road, Koregaon Bhima"
-                class="w-full h-full object-cover"
-                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 840 360'%3E%3Cdefs%3E%3ClinearGradient id='bg5' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23E0F2FE'/%3E%3Cstop offset='100%25' stop-color='%23D1FAE5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='840' height='360' fill='url(%23bg5)'/%3E%3Crect x='140' y='58' width='560' height='190' rx='18' fill='%23FFFFFF' fill-opacity='0.94' stroke='%230284C7' stroke-width='2.5'/%3E%3Crect x='260' y='34' width='320' height='40' rx='10' fill='%230284C7'/%3E%3Ctext x='420' y='59' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='14' fill='%23FFFFFF'%3ESAHARA VYASANMUKTI KENDRA%3C/text%3E%3Crect x='180' y='96' width='110' height='60' rx='8' fill='%23E0F2FE'/%3E%3Crect x='365' y='96' width='110' height='60' rx='8' fill='%23D1FAE5'/%3E%3Crect x='550' y='96' width='110' height='60' rx='8' fill='%23E0F2FE'/%3E%3Crect x='375' y='176' width='90' height='72' rx='8' fill='%23059669' fill-opacity='0.22' stroke='%23059669' stroke-width='2'/%3E%3Ccircle cx='92' cy='196' r='36' fill='%2310B981' fill-opacity='0.35'/%3E%3Ccircle cx='748' cy='196' r='36' fill='%2310B981' fill-opacity='0.35'/%3E%3Crect x='140' y='268' width='560' height='64' rx='14' fill='%23FFFFFF' fill-opacity='0.94' stroke='%23BAE6FD' stroke-width='2'/%3E%3Ctext x='420' y='296' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='%230F172A'%3ESahara Center Campus — Dingraj Wadi Phata, Pune–Nagar Road%3C/text%3E%3Ctext x='420' y='318' text-anchor='middle' font-family='sans-serif' font-size='12' fill='%230369A1'%3ENear SBI Bank, Koregaon Bhima, Pune – 412216 • Easy Highway Access%3C/text%3E%3C/svg%3E"
-              />
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#0284C7] text-[11px] font-bold shadow-sm border border-sky-100">
-                Campus &amp; Landmark
-              </span>
-              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[10px] font-medium backdrop-blur-sm">
-                Slot: slot-exterior
-              </span>
-            </div>
-            <div class="p-5 sm:p-6 relative z-10 flex-1 flex flex-col justify-between">
-              <div>
-                <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
-                  Sahara Center Campus — Dingraj Wadi Phata, Pune–Nagar Road
-                </h3>
-                <p class="text-xs sm:text-sm text-[#334155] leading-relaxed mb-3">
-                  Accessible, peaceful campus located at Dingraj Wadi Phata, Near SBI Bank, Koregaon Bhima, Pune – 412216, conveniently connected for families across Wagholi, Kharadi, Shikrapur, Sanaswadi, and Ranjangaon.
-                </p>
-              </div>
-              <button type="button" data-focus-wing="1" class="inspect-3d-btn self-start text-xs font-bold text-[#0284C7] hover:underline">
-                View Highway &amp; SBI Turnoff in 3D ↑
               </button>
             </div>
           </div>
