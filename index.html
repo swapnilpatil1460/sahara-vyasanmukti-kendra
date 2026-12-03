@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sahara VyasanMukti Kendra | 24/7 De-Addiction &amp; Psychiatric Rehab — Koregaon Bhima, Pune 412216</title>
+  <title>Sahara VyasanMukti Kendra | 3D Campus &amp; 24/7 De-Addiction Rehab — Koregaon Bhima, Pune 412216</title>
   <meta name="description" content="Sahara VyasanMukti Kendra (सहारा व्यसनमुक्ती केंद्र) — 24/7 Residential De-Addiction, Supervised Medical Detox, Psychiatric &amp; Psychosocial Rehabilitation at Dingraj Wadi Phata, Near SBI Bank, Pune–Nagar Road, Koregaon Bhima, Pune – 412216. Helpline: +91 81282 49063." />
   <meta name="theme-color" content="#0284C7" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284C7'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14c-7.5 0-13.5 5.8-13.5 13 0 9.6 13.5 23 13.5 23s13.5-13.4 13.5-23c0-7.2-6-13-13.5-13zm0 18.2a5.2 5.2 0 1 1 0-10.4 5.2 5.2 0 0 1 0 10.4z' fill='%23ffffff' fill-opacity='0.95'/%3E%3C/svg%3E" />
@@ -40,9 +40,8 @@
     };
   </script>
 
-  <!-- Three.js CDN (UMD build for universal execution) -->
+  <!-- Three.js & Lucide Icons CDNs -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
 
   <style>
@@ -92,7 +91,7 @@
       100% { transform: scale(1.02) translate3d(1.5%, -1%, 0); }
     }
 
-    /* Frosted Glass Card Styling (Exact Blueprint Spec) */
+    /* Frosted Glass Card Styling */
     .glass-card {
       background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(14px);
@@ -102,7 +101,7 @@
     }
 
     .glass-nav {
-      background: rgba(248, 250, 252, 0.82);
+      background: rgba(248, 250, 252, 0.84);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.9);
@@ -148,6 +147,73 @@
       transform-style: preserve-3d;
       will-change: transform;
       transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Interactive 3D Campus Viewport */
+    #campus-3d-stage {
+      position: relative;
+      background: linear-gradient(155deg, #e0f2fe 0%, #f0f9ff 52%, #d1fae5 100%);
+      touch-action: pan-y;
+    }
+
+    #campus-3d-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    #campus-3d-canvas:active {
+      cursor: grabbing;
+    }
+
+    .geo-pin-btn {
+      position: absolute;
+      z-index: 12;
+      transform: translate(-50%, -125%);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #bae6fd;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0369a1;
+      box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.22s ease, background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    }
+    .geo-pin-btn .pin-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #0284c7;
+      shrink: 0;
+    }
+    .geo-pin-btn.landmark {
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+    .geo-pin-btn.landmark .pin-dot {
+      background: #f59e0b;
+    }
+    .geo-pin-btn.hospital {
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+    .geo-pin-btn.hospital .pin-dot {
+      background: #059669;
+    }
+    .geo-pin-btn.active {
+      background: linear-gradient(135deg, #0284c7, #059669);
+      color: #ffffff;
+      border-color: #ffffff;
+      transform: translate(-50%, -135%) scale(1.06);
+    }
+    .geo-pin-btn.active .pin-dot {
+      background: #ffffff;
     }
 
     /* Extruded 3D CTA Buttons */
@@ -204,11 +270,11 @@
     /* 3D Scroll-Reveal Choreography */
     .reveal-3d {
       opacity: 0;
-      transform: translateY(36px) rotateX(8deg);
+      transform: translateY(28px) rotateX(6deg);
       transform-origin: center top;
       transition:
-        opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       transition-delay: var(--reveal-delay, 0ms);
     }
 
@@ -227,7 +293,6 @@
       animation: floatLevitate 3.6s ease-in-out infinite;
     }
 
-    /* Subtle pulse for 24/7 dot */
     @keyframes softPulse {
       0%, 100% { transform: scale(1); opacity: 0.95; }
       50% { transform: scale(1.35); opacity: 0.45; }
@@ -257,7 +322,6 @@
       transform: translateY(-1px);
     }
 
-    /* Highlight ring when jumping from service card */
     @keyframes concernFlash {
       0% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.5); }
       50% { box-shadow: 0 0 0 8px rgba(2, 132, 199, 0.18); }
@@ -268,7 +332,7 @@
       animation: concernFlash 1.4s ease-out;
     }
 
-    /* Accordion smooth reveal */
+    /* Accordion smooth reveal (zero padding leak when closed) */
     .accordion-content {
       display: grid;
       grid-template-rows: 0fr;
@@ -285,16 +349,6 @@
       transform: rotate(180deg);
     }
 
-    /* Three.js Canvas Overlay */
-    #hero-three-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
     /* Mobile Fallback & Reduced Motion */
     @media (max-width: 767px) {
       .tilt-3d-card::after {
@@ -303,8 +357,12 @@
       .tilt-3d-card:active {
         transform: scale(0.97) !important;
       }
+      .geo-pin-btn {
+        font-size: 9.5px;
+        padding: 3px 7px;
+      }
       body {
-        padding-bottom: 72px; /* space for sticky bottom mobile bar */
+        padding-bottom: 72px;
       }
     }
 
@@ -353,7 +411,7 @@
               Sahara VyasanMukti Kendra
             </span>
             <span class="block text-[10px] sm:text-xs font-semibold text-[#0369A1] font-devanagari truncate">
-              सहारा व्यसनमुक्ती केंद्र • पुणे
+              सहारा व्यसनमुक्ती केंद्र • कोरेगाव भीमा
             </span>
           </div>
         </a>
@@ -414,17 +472,15 @@
   <main id="top">
 
     <!-- ================================================================== -->
-    <!-- SECTION 2: 3D PARALLAX HERO SECTION & TRUST RIBBON                 -->
+    <!-- SECTION 2: 3D SANCTUARY PAVILION & REAL-GEO HERO + TRUST RIBBON    -->
     <!-- ================================================================== -->
-    <section id="hero-stage" class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28">
-      <!-- Ambient Three.js 3D Canvas (Non-blocking behind hero content) -->
-      <canvas id="hero-three-canvas" aria-hidden="true"></canvas>
+    <section id="hero-stage" class="relative overflow-hidden pt-6 pb-14 sm:pt-10 sm:pb-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Location & 24/7 Status Pill -->
-        <div class="flex justify-center mb-6">
-          <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm font-medium text-[#0369A1]">
-            <span class="relative flex h-2.5 w-2.5">
+        <!-- Top Location & 24/7 Status Pill -->
+        <div class="flex justify-center lg:justify-start mb-5">
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 sm:py-1.5 rounded-2xl sm:rounded-full glass-card text-xs sm:text-sm font-medium text-[#0369A1] text-left">
+            <span class="relative flex h-2.5 w-2.5 shrink-0">
               <span class="status-pulse absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
               <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#059669]"></span>
             </span>
@@ -432,50 +488,118 @@
           </div>
         </div>
 
-        <!-- Central Frosted-Glass Hero Card (3D Parallax Layer 1) -->
-        <div id="hero-glass-card" class="hero-layer max-w-5xl mx-auto glass-card rounded-3xl p-6 sm:p-10 md:p-12 text-center shadow-2xl">
-          <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#059669] mb-3" data-i18n="hero_eyebrow">
-            Sahara VyasanMukti Kendra • सहारा व्यसनमुक्ती केंद्र
-          </p>
+        <!-- Split 3D Hero Stage: Left Emotional Copy + Right Interactive Real-Geo 3D Campus -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-stretch">
 
-          <!-- Primary Bilingual Headline -->
-          <h1 id="hero-primary-headline" class="text-2xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-[#0F172A] leading-tight tracking-tight mb-4">
-            Rebuild Your Family’s Peace with Dignified Clinical Care.
-          </h1>
+          <!-- Left Column: Frosted-Glass Hero Card (5 cols) -->
+          <div id="hero-glass-card" class="hero-layer lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-[#059669] mb-2.5" data-i18n="hero_eyebrow">
+                Sahara VyasanMukti Kendra • सहारा व्यसनमुक्ती केंद्र
+              </p>
 
-          <!-- Companion Bilingual Emotional Headline -->
-          <p id="hero-companion-headline" class="text-lg sm:text-2xl font-semibold text-[#0369A1] font-devanagari leading-relaxed mb-5">
-            व्यसनामुळे घरातील शांतता हरवली आहे का? एक योग्य निर्णय तुमचं कुटुंब पुन्हा उभं करू शकतो.
-          </p>
+              <h1 id="hero-primary-headline" class="text-2xl sm:text-3xl xl:text-[2.15rem] font-extrabold text-[#0F172A] leading-tight tracking-tight mb-3.5">
+                Rebuild Your Family’s Peace with Dignified Clinical Care.
+              </h1>
 
-          <!-- Grounded Subheadline -->
-          <p class="max-w-3xl mx-auto text-sm sm:text-base lg:text-lg text-[#334155] leading-relaxed mb-8" data-i18n="hero_subheadline">
-            24/7 Confidential De-Addiction, Medical Detox &amp; Psychiatric Rehabilitation at Koregaon Bhima, Pune–Nagar Road.
-          </p>
+              <p id="hero-companion-headline" class="text-base sm:text-lg font-semibold text-[#0369A1] font-devanagari leading-relaxed mb-4">
+                व्यसनामुळे घरातील शांतता हरवली आहे का? एक योग्य निर्णय तुमचं कुटुंब पुन्हा उभं करू शकतो.
+              </p>
 
-          <!-- Extruded 3D CTA Buttons (3D Parallax Layer 3) -->
-          <div id="hero-cta-group" class="hero-layer flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 mb-6">
-            <a href="https://wa.me/918128249063?text=Namaste%20Sahara%20Kendra,%20I%20need%20confidential%20guidance%20regarding%20treatment." target="_blank" rel="noopener noreferrer" class="btn-3d-emerald w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-sm sm:text-base font-bold active:scale-95">
-              <i data-lucide="message-circle" class="w-5 h-5"></i>
-              <span data-i18n="cta_whatsapp">Chat Confidentially on WhatsApp</span>
-            </a>
+              <p class="text-sm text-[#334155] leading-relaxed mb-6" data-i18n="hero_subheadline">
+                24/7 Confidential De-Addiction, Medical Detox &amp; Psychiatric Rehabilitation at Koregaon Bhima, Pune–Nagar Road.
+              </p>
+            </div>
 
-            <a href="tel:+918128249063" class="btn-3d-blue w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-sm sm:text-base font-bold active:scale-95">
-              <i data-lucide="phone-call" class="w-5 h-5"></i>
-              <span data-i18n="cta_call">Call 24/7 Helpline: +91 81282 49063</span>
-            </a>
+            <!-- Extruded 3D CTA Buttons -->
+            <div id="hero-cta-group" class="hero-layer space-y-3">
+              <a href="https://wa.me/918128249063?text=Namaste%20Sahara%20Kendra,%20I%20need%20confidential%20guidance%20regarding%20treatment." target="_blank" rel="noopener noreferrer" class="btn-3d-emerald w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl text-sm font-bold active:scale-95">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span data-i18n="cta_whatsapp">Chat Confidentially on WhatsApp</span>
+              </a>
+
+              <a href="tel:+918128249063" class="btn-3d-blue w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl text-sm font-bold active:scale-95">
+                <i data-lucide="phone-call" class="w-5 h-5"></i>
+                <span data-i18n="cta_call">Call 24/7 Helpline: +91 81282 49063</span>
+              </a>
+
+              <div class="pt-1 text-center lg:text-left">
+                <a href="#book-opd" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0369A1] hover:text-[#059669] underline decoration-sky-300 underline-offset-4 transition-colors" data-i18n="cta_opd_link">
+                  Start with a ₹500 Family Guidance OPD Consultation ↓
+                </a>
+              </div>
+            </div>
           </div>
 
-          <!-- Secondary Text Link -->
-          <div class="pt-1">
-            <a href="#book-opd" class="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-[#0369A1] hover:text-[#059669] underline decoration-sky-300 underline-offset-4 transition-colors" data-i18n="cta_opd_link">
-              Start with a ₹500 Family Guidance OPD Consultation ↓
-            </a>
+          <!-- Right Column: Interactive 3D Real-Location & Sanctuary Pavilion Stage (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col glass-card rounded-3xl p-2 sm:p-3 shadow-2xl overflow-hidden">
+            <!-- 3D Interactive Tour Navigation Pills -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-1 pb-2.5">
+              <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="3D Campus Tour Views">
+                <button type="button" data-cam-stop="0" aria-pressed="true" class="cam-stop-btn choice-pill px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-white border border-sky-200 text-[#334155]" data-i18n="stop_corridor">
+                  1. Highway Approach
+                </button>
+                <button type="button" data-cam-stop="1" aria-pressed="false" class="cam-stop-btn choice-pill px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-white border border-sky-200 text-[#334155]" data-i18n="stop_landmark">
+                  2. SBI &amp; Phata
+                </button>
+                <button type="button" data-cam-stop="2" aria-pressed="false" class="cam-stop-btn choice-pill px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-white border border-sky-200 text-[#334155]" data-i18n="stop_kitchen">
+                  3. Hygienic Kitchen
+                </button>
+                <button type="button" data-cam-stop="3" aria-pressed="false" class="cam-stop-btn choice-pill px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-white border border-sky-200 text-[#334155]" data-i18n="stop_wards">
+                  4. 24/7 Wards
+                </button>
+                <button type="button" data-cam-stop="4" aria-pressed="false" class="cam-stop-btn choice-pill px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-white border border-sky-200 text-[#334155]" data-i18n="stop_yoga">
+                  5. Yoga &amp; OPD
+                </button>
+              </div>
+
+              <button type="button" id="toggle-3d-tour" aria-pressed="true" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#059669] text-[11px] font-bold hover:bg-emerald-100 transition shrink-0">
+                <span class="w-2 h-2 rounded-full bg-[#059669]"></span>
+                <span id="tour-toggle-label">Auto Tour: ON</span>
+              </button>
+            </div>
+
+            <!-- Interactive WebGL 3D Viewport -->
+            <div id="campus-3d-stage" class="relative w-full h-[340px] sm:h-[430px] lg:h-[470px] rounded-2xl overflow-hidden border border-sky-100">
+              <canvas id="campus-3d-canvas" aria-label="Interactive 3D map and campus view of Sahara VyasanMukti Kendra at Koregaon Bhima"></canvas>
+
+              <!-- Top-Right Drag Hint -->
+              <div class="pointer-events-none absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-white/85 backdrop-blur-sm border border-white text-[10px] font-semibold text-[#0369A1] shadow-sm">
+                <span data-i18n="drag_hint">Drag 3D View • Click Pins</span>
+              </div>
+
+              <!-- Projected Interactive 3D Landmark & Wing Pins -->
+              <button type="button" class="geo-pin-btn landmark" id="pin-river" data-cam-jump="0"><span class="pin-dot"></span>Bhima River &amp; Bridge</button>
+              <button type="button" class="geo-pin-btn landmark" id="pin-stambh" data-cam-jump="0"><span class="pin-dot"></span>Vijay Stambh Area</button>
+              <button type="button" class="geo-pin-btn landmark" id="pin-sbi" data-cam-jump="1"><span class="pin-dot"></span>SBI Bank (Koregaon Bhima)</button>
+              <button type="button" class="geo-pin-btn landmark" id="pin-phata" data-cam-jump="1"><span class="pin-dot"></span>Dingraj Wadi Phata</button>
+              <button type="button" class="geo-pin-btn hospital" id="pin-sahara" data-cam-jump="3"><span class="pin-dot"></span>Sahara Kendra Gate</button>
+              <button type="button" class="geo-pin-btn hospital" id="pin-kitchen" data-cam-jump="2"><span class="pin-dot"></span>Hygienic Kitchen</button>
+              <button type="button" class="geo-pin-btn hospital" id="pin-wards" data-cam-jump="3"><span class="pin-dot"></span>Ventilated Wards</button>
+              <button type="button" class="geo-pin-btn hospital" id="pin-yoga" data-cam-jump="4"><span class="pin-dot"></span>Yoga &amp; ₹500 OPD</button>
+
+              <!-- Active 3D Wing / Landmark Info Strip -->
+              <div class="pointer-events-none absolute left-3 right-3 bottom-3 z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div class="pointer-events-auto max-w-md rounded-2xl bg-white/92 backdrop-blur-md border border-white px-4 py-3 shadow-lg">
+                  <p id="stage-kicker" class="text-[10px] font-extrabold uppercase tracking-wider text-[#059669]">NH 753F • Pune–Nagar Highway Corridor</p>
+                  <h2 id="stage-title" class="text-xs sm:text-sm font-bold text-[#0F172A] mt-0.5">Approach via Koregaon Bhima Bridge &amp; Vijay Stambh</h2>
+                  <p id="stage-desc" class="text-[11px] text-[#334155] mt-0.5 leading-snug">
+                    Easy 24/7 highway access from Wagholi, Kharadi &amp; Shikrapur — turn at SBI Bank into peaceful Dingraj Wadi Phata.
+                  </p>
+                </div>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Dingraj+Wadi+Phata+Near+SBI+Bank+Pune+Nagar+Road+Koregaon+Bhima+Pune+412216" target="_blank" rel="noopener noreferrer" class="pointer-events-auto shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F172A]/85 hover:bg-[#0284C7] text-white text-[11px] font-bold backdrop-blur-sm shadow-md transition">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                  <span>Google Maps (412216)</span>
+                </a>
+              </div>
+            </div>
           </div>
+
         </div>
 
-        <!-- Floating 3D Trust Ribbon: 4 Glass Pills (3D Parallax Layer 2) -->
-        <div id="hero-trust-ribbon" class="hero-layer max-w-5xl mx-auto mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Floating 3D Trust Ribbon: 4 Glass Pills -->
+        <div id="hero-trust-ribbon" class="hero-layer mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div class="glass-card rounded-2xl px-4 py-3.5 flex items-center gap-3 shadow-lg">
             <div class="w-9 h-9 rounded-xl bg-sky-100 text-[#0284C7] flex items-center justify-center shrink-0">
               <i data-lucide="clock" class="w-5 h-5"></i>
@@ -790,13 +914,18 @@
                 Slot: slot-kitchen-dining
               </span>
             </div>
-            <div class="p-5 sm:p-6 relative z-10">
-              <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
-                Hygienic Kitchen &amp; Nutritious Rotating Meal Plan
-              </h3>
-              <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
-                Fresh morning breakfast variety (poha, upma, idli, sprouts, milk/tea), freshly cooked balanced lunch &amp; dinner thalis, and purified RO drinking water supporting detox recovery.
-              </p>
+            <div class="p-5 sm:p-6 relative z-10 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
+                  Hygienic Kitchen &amp; Nutritious Rotating Meal Plan
+                </h3>
+                <p class="text-xs sm:text-sm text-[#334155] leading-relaxed mb-3">
+                  Fresh morning breakfast variety (poha, upma, idli, sprouts, milk/tea), freshly cooked balanced lunch &amp; dinner thalis, and purified RO drinking water supporting detox recovery.
+                </p>
+              </div>
+              <button type="button" data-focus-wing="2" class="inspect-3d-btn self-start text-xs font-bold text-[#059669] hover:underline">
+                View Wing in 3D Stage ↑
+              </button>
             </div>
           </div>
 
@@ -816,13 +945,18 @@
                 Slot: slot-wards
               </span>
             </div>
-            <div class="p-5 sm:p-6 relative z-10">
-              <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
-                Clean, Ventilated Residential Wards &amp; Safe Bedding
-              </h3>
-              <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
-                Airy, well-lit residential rooms with clean mattresses, sanitized washrooms, safe medical-observation layout, and round-the-clock nursing care.
-              </p>
+            <div class="p-5 sm:p-6 relative z-10 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
+                  Clean, Ventilated Residential Wards &amp; Safe Bedding
+                </h3>
+                <p class="text-xs sm:text-sm text-[#334155] leading-relaxed mb-3">
+                  Airy, well-lit residential rooms with clean mattresses, sanitized washrooms, safe medical-observation layout, and round-the-clock nursing care.
+                </p>
+              </div>
+              <button type="button" data-focus-wing="3" class="inspect-3d-btn self-start text-xs font-bold text-[#0284C7] hover:underline">
+                View Wing in 3D Stage ↑
+              </button>
             </div>
           </div>
 
@@ -842,13 +976,18 @@
                 Slot: slot-counseling
               </span>
             </div>
-            <div class="p-5 sm:p-6 relative z-10">
-              <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
-                Private Psychiatric &amp; Family Counseling Suite
-              </h3>
-              <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
-                Calm, sound-insulated consultation cabin for ₹500 Family Guidance OPD assessments, confidential psychiatric evaluation, and REBT psychotherapy.
-              </p>
+            <div class="p-5 sm:p-6 relative z-10 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
+                  Private Psychiatric &amp; Family Counseling Suite
+                </h3>
+                <p class="text-xs sm:text-sm text-[#334155] leading-relaxed mb-3">
+                  Calm, sound-insulated consultation cabin for ₹500 Family Guidance OPD assessments, confidential psychiatric evaluation, and REBT psychotherapy.
+                </p>
+              </div>
+              <button type="button" data-focus-wing="4" class="inspect-3d-btn self-start text-xs font-bold text-[#0369A1] hover:underline">
+                View Suite in 3D Stage ↑
+              </button>
             </div>
           </div>
 
@@ -868,13 +1007,18 @@
                 Slot: slot-yoga
               </span>
             </div>
-            <div class="p-5 sm:p-6 relative z-10">
-              <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
-                Morning Yoga, Meditation &amp; Recreation Hall
-              </h3>
-              <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
-                Dedicated morning hall for guided pranayama, prayer, group therapy sharing, indoor board games, and calm emotional grounding sessions.
-              </p>
+            <div class="p-5 sm:p-6 relative z-10 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
+                  Morning Yoga, Meditation &amp; Recreation Hall
+                </h3>
+                <p class="text-xs sm:text-sm text-[#334155] leading-relaxed mb-3">
+                  Dedicated morning hall for guided pranayama, prayer, group therapy sharing, indoor board games, and calm emotional grounding sessions.
+                </p>
+              </div>
+              <button type="button" data-focus-wing="4" class="inspect-3d-btn self-start text-xs font-bold text-[#059669] hover:underline">
+                View Pavilion in 3D Stage ↑
+              </button>
             </div>
           </div>
 
@@ -894,13 +1038,18 @@
                 Slot: slot-exterior
               </span>
             </div>
-            <div class="p-5 sm:p-6 relative z-10">
-              <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
-                Sahara Center Campus — Dingraj Wadi Phata, Pune–Nagar Road
-              </h3>
-              <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
-                Accessible, peaceful campus located at Dingraj Wadi Phata, Near SBI Bank, Koregaon Bhima, Pune – 412216, conveniently connected for families across Wagholi, Kharadi, Shikrapur, Sanaswadi, and Ranjangaon.
-              </p>
+            <div class="p-5 sm:p-6 relative z-10 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
+                  Sahara Center Campus — Dingraj Wadi Phata, Pune–Nagar Road
+                </h3>
+                <p class="text-xs sm:text-sm text-[#334155] leading-relaxed mb-3">
+                  Accessible, peaceful campus located at Dingraj Wadi Phata, Near SBI Bank, Koregaon Bhima, Pune – 412216, conveniently connected for families across Wagholi, Kharadi, Shikrapur, Sanaswadi, and Ranjangaon.
+                </p>
+              </div>
+              <button type="button" data-focus-wing="1" class="inspect-3d-btn self-start text-xs font-bold text-[#0284C7] hover:underline">
+                View Highway &amp; SBI Turnoff in 3D ↑
+              </button>
             </div>
           </div>
         </div>
@@ -936,7 +1085,6 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- 1 -->
             <div class="routine-card tilt-3d-card glass-card rounded-2xl p-5 active:scale-95" data-phase="morning">
               <div class="relative z-10">
                 <div class="flex items-center justify-between mb-2">
@@ -948,7 +1096,6 @@
               </div>
             </div>
 
-            <!-- 2 -->
             <div class="routine-card tilt-3d-card glass-card rounded-2xl p-5 active:scale-95" data-phase="morning">
               <div class="relative z-10">
                 <div class="flex items-center justify-between mb-2">
@@ -960,7 +1107,6 @@
               </div>
             </div>
 
-            <!-- 3 -->
             <div class="routine-card tilt-3d-card glass-card rounded-2xl p-5 active:scale-95" data-phase="clinical">
               <div class="relative z-10">
                 <div class="flex items-center justify-between mb-2">
@@ -972,7 +1118,6 @@
               </div>
             </div>
 
-            <!-- 4 -->
             <div class="routine-card tilt-3d-card glass-card rounded-2xl p-5 active:scale-95" data-phase="clinical">
               <div class="relative z-10">
                 <div class="flex items-center justify-between mb-2">
@@ -984,7 +1129,6 @@
               </div>
             </div>
 
-            <!-- 5 -->
             <div class="routine-card tilt-3d-card glass-card rounded-2xl p-5 active:scale-95" data-phase="clinical">
               <div class="relative z-10">
                 <div class="flex items-center justify-between mb-2">
@@ -996,7 +1140,6 @@
               </div>
             </div>
 
-            <!-- 6 -->
             <div class="routine-card tilt-3d-card glass-card rounded-2xl p-5 active:scale-95" data-phase="evening">
               <div class="relative z-10">
                 <div class="flex items-center justify-between mb-2">
@@ -1008,7 +1151,6 @@
               </div>
             </div>
 
-            <!-- 7 -->
             <div class="routine-card tilt-3d-card glass-card rounded-2xl p-5 md:col-span-2 active:scale-95" data-phase="evening">
               <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
@@ -1047,9 +1189,7 @@
           </p>
         </div>
 
-        <!-- 3D Glass Interactive Qualifier Card -->
         <div id="qualifier-card" class="reveal-3d glass-card rounded-3xl p-6 sm:p-9 shadow-2xl border border-white">
-          <!-- Step Indicator Header -->
           <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-sky-100">
             <div class="flex items-center gap-2 sm:gap-3">
               <button type="button" id="tab-step-1" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#0284C7] text-white shadow-sm transition-all">
@@ -1067,7 +1207,6 @@
             </span>
           </div>
 
-          <!-- Pre-selected Service Banner (Shown when clicked from Section 3) -->
           <div id="focused-topic-banner" class="hidden mb-5 px-4 py-2.5 rounded-2xl bg-sky-50 border border-sky-200 text-xs sm:text-sm text-[#0369A1] flex items-center justify-between gap-2">
             <div>
               <strong class="font-semibold">Selected Service Topic:</strong>
@@ -1078,7 +1217,6 @@
 
           <!-- STEP 1 PANEL -->
           <div id="qualifier-step-1" class="space-y-6">
-            <!-- Q1: Who needs support? -->
             <div>
               <label class="block text-sm font-bold text-[#0F172A] mb-2.5">
                 1. Who needs support? <span class="text-xs font-normal text-[#0369A1] font-devanagari">(कोणासाठी मदत हवी आहे?)</span>
@@ -1099,7 +1237,6 @@
               </div>
             </div>
 
-            <!-- Q2: Primary Concern -->
             <div id="concern-selector-box" class="rounded-2xl transition-all">
               <label class="block text-sm font-bold text-[#0F172A] mb-2.5">
                 2. Primary Concern <span class="text-xs font-normal text-[#0369A1] font-devanagari">(मुख्य समस्या)</span>
@@ -1124,7 +1261,6 @@
               </div>
             </div>
 
-            <!-- Q3: Preferred First Step -->
             <div>
               <label class="block text-sm font-bold text-[#0F172A] mb-2.5">
                 3. Preferred First Step <span class="text-xs font-normal text-[#0369A1] font-devanagari">(प्राधान्य दिलेली पायरी)</span>
@@ -1152,7 +1288,6 @@
 
           <!-- STEP 2 PANEL -->
           <form id="qualifier-step-2" class="hidden space-y-5" novalidate>
-            <!-- Summary bar of Step 1 choices -->
             <div class="rounded-2xl bg-sky-50/90 border border-sky-100 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div class="flex flex-wrap items-center gap-2 text-[#0F172A]">
                 <span class="font-bold text-[#0369A1]">Your Selection:</span>
@@ -1197,7 +1332,6 @@
               </select>
             </div>
 
-            <!-- Mandatory DPDP Act 2023 Privacy Consent Checkbox -->
             <div class="rounded-2xl bg-slate-50/90 border border-slate-200 p-4">
               <label for="dpdp-consent" class="flex items-start gap-3 cursor-pointer">
                 <input id="dpdp-consent" type="checkbox" class="mt-1 h-4 w-4 rounded border-sky-300 text-[#059669] focus:ring-[#059669] shrink-0" />
@@ -1207,7 +1341,6 @@
               </label>
             </div>
 
-            <!-- Inline Error Alert -->
             <div id="form-error-box" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs sm:text-sm text-rose-700 font-medium" role="alert"></div>
 
             <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
@@ -1282,9 +1415,7 @@
           </p>
         </div>
 
-        <!-- Two Side-by-Side 3D Glass Admission Cards -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          <!-- Card A: Section 86 -->
           <div class="reveal-3d tilt-3d-card glass-card rounded-3xl p-6 sm:p-8 active:scale-95">
             <div class="relative z-10">
               <div class="flex items-center justify-between gap-3 mb-4">
@@ -1319,7 +1450,6 @@
             </div>
           </div>
 
-          <!-- Card B: Section 89 -->
           <div class="reveal-3d tilt-3d-card glass-card rounded-3xl p-6 sm:p-8 active:scale-95" style="--reveal-delay: 100ms;">
             <div class="relative z-10">
               <div class="flex items-center justify-between gap-3 mb-4">
@@ -1355,10 +1485,7 @@
           </div>
         </div>
 
-        <!-- Collapsible "What to Bring for Admission" Checklist + Accordion FAQ -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-          <!-- Collapsible Packing Checklist (5 cols) -->
           <div class="reveal-3d lg:col-span-5 glass-card rounded-3xl p-6">
             <button type="button" id="packing-toggle-btn" aria-expanded="true" class="w-full flex items-center justify-between gap-3 text-left">
               <div class="flex items-center gap-3">
@@ -1408,14 +1535,12 @@
             </div>
           </div>
 
-          <!-- Accordion FAQ (7 cols) -->
           <div class="reveal-3d lg:col-span-7 glass-card rounded-3xl p-6 space-y-3" style="--reveal-delay: 80ms;">
             <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2 flex items-center gap-2">
               <i data-lucide="help-circle" class="w-5 h-5 text-[#0284C7]"></i>
               Frequently Asked Family Questions
             </h3>
 
-            <!-- FAQ 1 -->
             <div class="accordion-item rounded-2xl bg-white/85 border border-sky-100 overflow-hidden" data-open="true">
               <button type="button" class="accordion-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left" aria-expanded="true">
                 <span class="text-sm font-bold text-[#0F172A]">1. What if the patient refuses treatment initially?</span>
@@ -1430,7 +1555,6 @@
               </div>
             </div>
 
-            <!-- FAQ 2 -->
             <div class="accordion-item rounded-2xl bg-white/85 border border-sky-100 overflow-hidden" data-open="false">
               <button type="button" class="accordion-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left" aria-expanded="false">
                 <span class="text-sm font-bold text-[#0F172A]">2. Are family visits and phone updates permitted?</span>
@@ -1445,7 +1569,6 @@
               </div>
             </div>
 
-            <!-- FAQ 3 -->
             <div class="accordion-item rounded-2xl bg-white/85 border border-sky-100 overflow-hidden" data-open="false">
               <button type="button" class="accordion-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left" aria-expanded="false">
                 <span class="text-sm font-bold text-[#0F172A]">3. Is sudden alcohol withdrawal medically supervised?</span>
@@ -1460,7 +1583,6 @@
               </div>
             </div>
 
-            <!-- FAQ 4 -->
             <div class="accordion-item rounded-2xl bg-white/85 border border-sky-100 overflow-hidden" data-open="false">
               <button type="button" class="accordion-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left" aria-expanded="false">
                 <span class="text-sm font-bold text-[#0F172A]">4. What are the OPD vs. Inpatient stay charges?</span>
@@ -1497,19 +1619,14 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- Clinician 1 -->
           <div class="reveal-3d glass-card rounded-3xl p-6 flex flex-col justify-between">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-sky-100 text-[#0284C7] flex items-center justify-center mb-4">
                 <i data-lucide="user-round-cog" class="w-6 h-6"></i>
               </div>
               <span class="text-xs font-bold uppercase tracking-wider text-[#0284C7]">Attending Psychiatrist</span>
-              <h3 class="text-base font-bold text-[#0F172A] mt-1">
-                [Doctor Name]
-              </h3>
-              <p class="text-xs font-semibold text-[#0369A1] mt-1">
-                [Qualification: MD Psychiatry / DPM]
-              </p>
+              <h3 class="text-base font-bold text-[#0F172A] mt-1">[Doctor Name]</h3>
+              <p class="text-xs font-semibold text-[#0369A1] mt-1">[Qualification: MD Psychiatry / DPM]</p>
               <p class="text-xs text-[#334155] mt-3 leading-relaxed">
                 Oversees psychiatric diagnosis, dual-diagnosis stabilization, withdrawal pharmacotherapy, and Mental Healthcare Act 2017 clinical evaluations.
               </p>
@@ -1519,19 +1636,14 @@
             </div>
           </div>
 
-          <!-- Clinician 2 -->
           <div class="reveal-3d glass-card rounded-3xl p-6 flex flex-col justify-between" style="--reveal-delay: 80ms;">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-[#059669] flex items-center justify-center mb-4">
                 <i data-lucide="brain" class="w-6 h-6"></i>
               </div>
               <span class="text-xs font-bold uppercase tracking-wider text-[#059669]">Clinical Psychologist / REBT Counselor</span>
-              <h3 class="text-base font-bold text-[#0F172A] mt-1">
-                [Doctor / Clinician Name]
-              </h3>
-              <p class="text-xs font-semibold text-[#059669] mt-1">
-                [Qualification: M.Phil Clinical Psychology]
-              </p>
+              <h3 class="text-base font-bold text-[#0F172A] mt-1">[Doctor / Clinician Name]</h3>
+              <p class="text-xs font-semibold text-[#059669] mt-1">[Qualification: M.Phil Clinical Psychology]</p>
               <p class="text-xs text-[#334155] mt-3 leading-relaxed">
                 Conducts individual REBT sessions, Motivational Interviewing, relapse prevention training, adolescent therapy, and couples/family counseling.
               </p>
@@ -1541,19 +1653,14 @@
             </div>
           </div>
 
-          <!-- Clinician 3 -->
           <div class="reveal-3d glass-card rounded-3xl p-6 flex flex-col justify-between" style="--reveal-delay: 160ms;">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-sky-100 text-[#0369A1] flex items-center justify-center mb-4">
                 <i data-lucide="stethoscope" class="w-6 h-6"></i>
               </div>
               <span class="text-xs font-bold uppercase tracking-wider text-[#0369A1]">General Physician (24/7 Monitoring)</span>
-              <h3 class="text-base font-bold text-[#0F172A] mt-1">
-                [Doctor Name]
-              </h3>
-              <p class="text-xs font-semibold text-[#0369A1] mt-1">
-                [Qualification: MBBS]
-              </p>
+              <h3 class="text-base font-bold text-[#0F172A] mt-1">[Doctor Name]</h3>
+              <p class="text-xs font-semibold text-[#0369A1] mt-1">[Qualification: MBBS]</p>
               <p class="text-xs text-[#334155] mt-3 leading-relaxed">
                 Manages physical detoxification health, blood pressure, hydration, nutritional recovery, and routine medical rounds for inpatients.
               </p>
@@ -1563,19 +1670,14 @@
             </div>
           </div>
 
-          <!-- Clinician 4 -->
           <div class="reveal-3d glass-card rounded-3xl p-6 flex flex-col justify-between" style="--reveal-delay: 240ms;">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-[#059669] flex items-center justify-center mb-4">
                 <i data-lucide="heart-handshake" class="w-6 h-6"></i>
               </div>
               <span class="text-xs font-bold uppercase tracking-wider text-[#059669]">Nursing &amp; Support Staff</span>
-              <h3 class="text-base font-bold text-[#0F172A] mt-1">
-                24/7 Care &amp; Nursing Team
-              </h3>
-              <p class="text-xs font-semibold text-[#059669] mt-1">
-                Qualified Nurses &amp; Trained Attendants
-              </p>
+              <h3 class="text-base font-bold text-[#0F172A] mt-1">24/7 Care &amp; Nursing Team</h3>
+              <p class="text-xs font-semibold text-[#059669] mt-1">Qualified Nurses &amp; Trained Attendants</p>
               <p class="text-xs text-[#334155] mt-3 leading-relaxed">
                 Provides continuous day-and-night vitals supervision, medication administration schedules, ward hygiene oversight, and empathetic resident support.
               </p>
@@ -1597,7 +1699,6 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
 
-        <!-- Column 1: Center Address, Hours & Direct Contacts (5 cols) -->
         <div class="lg:col-span-5 space-y-5">
           <div>
             <h2 class="text-xl font-extrabold text-[#0F172A]">Sahara VyasanMukti Kendra</h2>
@@ -1647,7 +1748,6 @@
           </div>
         </div>
 
-        <!-- Column 2: Embedded Google Maps (4 cols) -->
         <div class="lg:col-span-4">
           <div class="glass-card rounded-2xl overflow-hidden h-full flex flex-col">
             <div class="px-4 py-2.5 bg-sky-50/90 border-b border-sky-100 flex items-center justify-between text-xs font-bold text-[#0369A1]">
@@ -1664,7 +1764,6 @@
           </div>
         </div>
 
-        <!-- Column 3: Pune-Nagar Highway Corridor Coverage (3 cols) -->
         <div class="lg:col-span-3">
           <div class="glass-card rounded-2xl p-5 h-full">
             <h3 class="text-sm font-bold text-[#0F172A] mb-2">Pune–Nagar Highway Corridor Coverage</h3>
@@ -1688,7 +1787,6 @@
         </div>
       </div>
 
-      <!-- Medical & DPDP Act 2023 Compliance Footer Disclaimer -->
       <div class="pt-6 border-t border-slate-200/80 text-xs text-[#334155] space-y-2 leading-relaxed">
         <p>
           <strong class="text-[#0F172A]">Medical &amp; Ethical Compliance Notice:</strong> Clinical information on this website is intended for educational awareness and family guidance. Every individual undergoes formal clinical and psychiatric evaluation before initiating detoxification or residential rehabilitation. Care pathways align with the Mental Healthcare Act, 2017 and NMC ethical communication norms.
@@ -1728,7 +1826,7 @@
   </div>
 
   <!-- ================================================================== -->
-  <!-- VANILLA JAVASCRIPT: 3D ENGINE, PARALLAX, I18N & INTERACTIONS       -->
+  <!-- VANILLA JAVASCRIPT: 3D CAMPUS & REAL-GEO SCENE + UI INTERACTIONS   -->
   <!-- ================================================================== -->
   <script>
     (function () {
@@ -1738,9 +1836,6 @@
       const prefersReducedMotion = () =>
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* -------------------------------------------------------------- */
-      /* 1. Initialize Lucide Icons & Dynamic Year                       */
-      /* -------------------------------------------------------------- */
       function initIcons() {
         if (window.lucide && typeof window.lucide.createIcons === 'function') {
           window.lucide.createIcons();
@@ -1753,7 +1848,7 @@
       });
 
       /* -------------------------------------------------------------- */
-      /* 2. Mobile Navigation Drawer                                    */
+      /* 1. Mobile Navigation Drawer                                    */
       /* -------------------------------------------------------------- */
       const mobileToggle = document.getElementById('mobile-menu-toggle');
       const mobileDrawer = document.getElementById('mobile-menu-drawer');
@@ -1772,7 +1867,7 @@
       }
 
       /* -------------------------------------------------------------- */
-      /* 3. Bilingual Language Toggle (EN / मराठी)                      */
+      /* 2. Bilingual Language Dictionary (EN / मराठी)                  */
       /* -------------------------------------------------------------- */
       const I18N = {
         en: {
@@ -1790,6 +1885,12 @@
           cta_whatsapp: 'Chat Confidentially on WhatsApp',
           cta_call: 'Call 24/7 Helpline: +91 81282 49063',
           cta_opd_link: 'Start with a ₹500 Family Guidance OPD Consultation ↓',
+          stop_corridor: '1. Highway Approach',
+          stop_landmark: '2. SBI & Phata',
+          stop_kitchen: '3. Hygienic Kitchen',
+          stop_wards: '4. 24/7 Wards',
+          stop_yoga: '5. Yoga & OPD',
+          drag_hint: 'Drag 3D View • Click Pins',
           trust_1: 'Open 24/7 Emergency Support',
           trust_2: 'OPD Assessment from ₹500',
           trust_3: 'Mental Healthcare Act 2017 Compliant',
@@ -1833,6 +1934,12 @@
           cta_whatsapp: 'WhatsApp वर गोपनीय संवाद साधा',
           cta_call: '२४ तास हेल्पलाईन: +91 81282 49063',
           cta_opd_link: '₹५०० फॅमिली गायडन्स OPD सल्लामसलत बुक करा ↓',
+          stop_corridor: '१. महामार्ग प्रवेश',
+          stop_landmark: '२. SBI व फाटा',
+          stop_kitchen: '३. स्वच्छ स्वयंपाकघर',
+          stop_wards: '४. २४ तास वॉर्ड्स',
+          stop_yoga: '५. योग व OPD',
+          drag_hint: '3D फिरवून पहा • पिनवर क्लिक करा',
           trust_1: '२४ तास आपत्कालीन मदत उपलब्ध',
           trust_2: 'OPD तपासणी ₹५०० पासून सुरू',
           trust_3: 'मानसिक आरोग्य कायदा २०१७ नुसार',
@@ -1869,6 +1976,8 @@
       const heroPrimaryEl = document.getElementById('hero-primary-headline');
       const heroCompanionEl = document.getElementById('hero-companion-headline');
 
+      let updateStageOverlayRef = null;
+
       function applyLanguage(lang) {
         currentLang = lang === 'mr' ? 'mr' : 'en';
         const dict = I18N[currentLang];
@@ -1894,11 +2003,15 @@
         if (btnEn && btnMr) {
           const isMr = currentLang === 'mr';
           btnEn.className = isMr
-            ? 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold transition-all text-[#334155] hover:text-[#0284C7]'
-            : 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold transition-all bg-[#0284C7] text-white shadow-sm';
+            ? 'px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all text-[#334155] hover:text-[#0284C7]'
+            : 'px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all bg-[#0284C7] text-white shadow-sm';
           btnMr.className = isMr
-            ? 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold font-devanagari transition-all bg-[#0284C7] text-white shadow-sm'
-            : 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold font-devanagari transition-all text-[#334155] hover:text-[#0284C7]';
+            ? 'px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold font-devanagari transition-all bg-[#0284C7] text-white shadow-sm'
+            : 'px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold font-devanagari transition-all text-[#334155] hover:text-[#0284C7]';
+        }
+
+        if (typeof updateStageOverlayRef === 'function') {
+          updateStageOverlayRef();
         }
       }
 
@@ -1906,11 +2019,14 @@
       if (btnMr) btnMr.addEventListener('click', () => applyLanguage('mr'));
 
       /* -------------------------------------------------------------- */
-      /* 4. Three.js Ambient 3D Hero Canvas                             */
+      /* 3. Interactive 3D Real-Geo & Sanctuary Pavilion Campus (Three) */
       /* -------------------------------------------------------------- */
-      function initThreeHero() {
-        const canvas = document.getElementById('hero-three-canvas');
-        if (!canvas || !window.THREE) return;
+      let focus3DStopFn = null;
+
+      function initCampus3D() {
+        const container = document.getElementById('campus-3d-stage');
+        const canvas = document.getElementById('campus-3d-canvas');
+        if (!container || !canvas || !window.THREE) return;
 
         let renderer;
         try {
@@ -1924,17 +2040,19 @@
           return;
         }
 
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / Math.max(canvas.clientHeight, 1), 0.1, 100);
-        camera.position.z = 16;
-
         const mobileMode = isMobile();
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileMode ? 1.5 : 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileMode ? 1.25 : 1.75));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0xe6f4fe, 0.0085);
+
+        const camera = new THREE.PerspectiveCamera(44, container.clientWidth / Math.max(container.clientHeight, 1), 0.2, 220);
 
         function resizeCanvas() {
-          const parent = canvas.parentElement;
-          const w = parent ? parent.clientWidth : window.innerWidth;
-          const h = parent ? parent.clientHeight : window.innerHeight;
+          const w = container.clientWidth || 640;
+          const h = container.clientHeight || 420;
           renderer.setSize(w, h, false);
           camera.aspect = w / Math.max(h, 1);
           camera.updateProjectionMatrix();
@@ -1942,174 +2060,551 @@
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas);
 
-        // Soft medical illumination
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
-        scene.add(ambientLight);
+        // Lighting
+        scene.add(new THREE.AmbientLight(0xffffff, 0.56));
+        scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x94a3b8, 0.42));
+        const sun = new THREE.DirectionalLight(0xfffbeb, 0.96);
+        sun.position.set(22, 34, 18);
+        sun.castShadow = true;
+        const shadowRes = mobileMode ? 512 : 1024;
+        sun.shadow.mapSize.set(shadowRes, shadowRes);
+        const sd = 34;
+        sun.shadow.camera.left = -sd;
+        sun.shadow.camera.right = sd;
+        sun.shadow.camera.top = sd;
+        sun.shadow.camera.bottom = -sd;
+        sun.shadow.camera.far = 110;
+        scene.add(sun);
 
-        const blueLight = new THREE.DirectionalLight(0x0284C7, 1.1);
-        blueLight.position.set(8, 10, 10);
-        scene.add(blueLight);
+        // Materials
+        const matTerrain = new THREE.MeshStandardMaterial({ color: 0xd9f99d, roughness: 0.95 });
+        const matFarm = new THREE.MeshStandardMaterial({ color: 0xbef264, roughness: 0.92 });
+        const matCampusLawn = new THREE.MeshStandardMaterial({ color: 0x86efac, roughness: 0.85 });
+        const matRiver = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.2, metalness: 0.15 });
+        const matRiverBank = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.85 });
+        const matHighway = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.82 });
+        const matLocalRoad = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.82 });
+        const matDivider = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5 });
+        const matWall = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.45 });
+        const matBlue = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.35 });
+        const matDeepBlue = new THREE.MeshStandardMaterial({ color: 0x0369a1, roughness: 0.38 });
+        const matEmerald = new THREE.MeshStandardMaterial({ color: 0x059669, roughness: 0.38 });
+        const matAmber = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.4 });
+        const matStone = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.7 });
+        const matGlass = new THREE.MeshPhysicalMaterial({ color: 0x0ea5e9, roughness: 0.15, transparent: true, opacity: 0.78 });
+        const matWood = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.85 });
+        const matLeaf = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.78 });
 
-        const mintLight = new THREE.PointLight(0x10B981, 1.2, 35);
-        mintLight.position.set(-9, -6, 8);
-        scene.add(mintLight);
+        const world = new THREE.Group();
+        scene.add(world);
 
-        // Translucent healing materials (#0284C7 & #10B981)
-        const matBlueGlass = new THREE.MeshPhysicalMaterial({
-          color: 0x0284C7,
-          emissive: 0x0369A1,
-          emissiveIntensity: 0.12,
-          roughness: 0.16,
-          metalness: 0.05,
-          clearcoat: 1.0,
-          clearcoatRoughness: 0.1,
-          transparent: true,
-          opacity: 0.24
+        // Ground Plinth & Dingrajwadi Quiet Rural Fields
+        const ground = new THREE.Mesh(new THREE.BoxGeometry(120, 1, 70), matTerrain);
+        ground.position.set(10, -0.6, 0);
+        ground.receiveShadow = true;
+        world.add(ground);
+
+        [[-6, -15, 16, 11], [16, -16, 18, 12], [35, -13, 15, 11], [-22, -14, 14, 10]].forEach(([fx, fz, fw, fd]) => {
+          const patch = new THREE.Mesh(new THREE.BoxGeometry(fw, 0.08, fd), matFarm);
+          patch.position.set(fx, -0.06, fz);
+          patch.receiveShadow = true;
+          world.add(patch);
         });
 
-        const matMintGlass = new THREE.MeshPhysicalMaterial({
-          color: 0x10B981,
-          emissive: 0x059669,
-          emissiveIntensity: 0.12,
-          roughness: 0.18,
-          metalness: 0.04,
-          clearcoat: 1.0,
-          clearcoatRoughness: 0.12,
-          transparent: true,
-          opacity: 0.22
+        // Bhima River & Koregaon Bhima Bridge
+        const riverBank = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.25, 70), matRiverBank);
+        riverBank.position.set(-24, -0.18, 0);
+        world.add(riverBank);
+
+        const riverWater = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.28, 70), matRiver);
+        riverWater.position.set(-24, -0.14, 0);
+        world.add(riverWater);
+
+        // Pune-Nagar Highway (NH 753F)
+        const highway = new THREE.Mesh(new THREE.BoxGeometry(108, 0.14, 4.4), matHighway);
+        highway.position.set(5, -0.02, 8);
+        highway.receiveShadow = true;
+        world.add(highway);
+
+        const bridgeDeck = new THREE.Mesh(new THREE.BoxGeometry(11.5, 0.45, 5.2), matStone);
+        bridgeDeck.position.set(-24, 0.25, 8);
+        bridgeDeck.castShadow = true;
+        world.add(bridgeDeck);
+        [5.55, 10.45].forEach((rz) => {
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(11.5, 0.55, 0.22), matDivider);
+          rail.position.set(-24, 0.7, rz);
+          world.add(rail);
         });
 
-        const matSkyGlass = new THREE.MeshPhysicalMaterial({
-          color: 0x38BDF8,
-          roughness: 0.2,
-          metalness: 0.04,
-          clearcoat: 0.9,
-          transparent: true,
-          opacity: 0.2
-        });
-
-        // Desktop: 25 floating meshes + 50 particles; Mobile: reduced by ~60% (10 meshes + 20 particles)
-        const meshCount = mobileMode ? 10 : 25;
-        const particleCount = mobileMode ? 20 : 50;
-
-        const torusGeo = new THREE.TorusKnotGeometry(1.15, 0.34, 64, 12, 2, 3);
-        const sphereGeo = new THREE.SphereGeometry(0.65, 24, 24);
-        const icosaGeo = new THREE.IcosahedronGeometry(0.75, 1);
-
-        const floatingMeshes = [];
-        for (let i = 0; i < meshCount; i++) {
-          const mod = i % 5;
-          const geo = mod === 0 ? torusGeo : mod % 2 === 0 ? icosaGeo : sphereGeo;
-          const mat = i % 3 === 0 ? matBlueGlass : i % 3 === 1 ? matMintGlass : matSkyGlass;
-          const mesh = new THREE.Mesh(geo, mat);
-
-          const spreadX = mobileMode ? 10 : 22;
-          const spreadY = mobileMode ? 12 : 13;
-          mesh.position.set(
-            (Math.random() - 0.5) * spreadX,
-            (Math.random() - 0.5) * spreadY,
-            (Math.random() - 0.5) * 8 - 2
-          );
-
-          const scale = mod === 0 ? 0.65 + Math.random() * 0.45 : 0.35 + Math.random() * 0.75;
-          mesh.scale.setScalar(scale);
-
-          mesh.userData = {
-            baseX: mesh.position.x,
-            baseY: mesh.position.y,
-            speedX: (Math.random() - 0.5) * 0.004,
-            speedY: 0.25 + Math.random() * 0.45,
-            phase: Math.random() * Math.PI * 2,
-            rotSpeedX: (Math.random() - 0.5) * 0.006,
-            rotSpeedY: (Math.random() - 0.5) * 0.007
-          };
-          scene.add(mesh);
-          floatingMeshes.push(mesh);
+        for (let hx = -44; hx <= 54; hx += 3.0) {
+          const dash = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.02, 0.14), matDivider);
+          dash.position.set(hx, 0.07, 8);
+          world.add(dash);
         }
 
-        // Soft glowing glass dust particles
-        const particlePositions = new Float32Array(particleCount * 3);
-        for (let i = 0; i < particleCount; i++) {
-          particlePositions[i * 3] = (Math.random() - 0.5) * 26;
-          particlePositions[i * 3 + 1] = (Math.random() - 0.5) * 16;
-          particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 10;
+        // Animated vehicles along NH 753F
+        const cars = [];
+        for (let c = 0; c < 6; c++) {
+          const cg = new THREE.Group();
+          const body = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.42, 0.72), c % 2 === 0 ? matWall : matBlue);
+          body.position.y = 0.25;
+          body.castShadow = true;
+          const cabin = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.3, 0.62), matGlass);
+          cabin.position.set(-0.05, 0.52, 0);
+          cg.add(body, cabin);
+          cg.position.set(-36 + c * 14, 0.06, c % 2 === 0 ? 7.0 : 9.0);
+          cg.userData = { dir: c % 2 === 0 ? 1 : -1, startX: -36 + c * 14 };
+          world.add(cg);
+          cars.push(cg);
         }
-        const particleGeo = new THREE.BufferGeometry();
-        particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
-        const particleMat = new THREE.PointsMaterial({
-          color: 0x0284C7,
-          size: 0.14,
-          transparent: true,
-          opacity: 0.38
+
+        // Historic Vijay Stambh Obelisk (Koregaon Bhima / Perne)
+        const stambh = new THREE.Group();
+        stambh.position.set(-12.5, 0, 2.2);
+        const sBase = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.7, 2.8), matStone);
+        sBase.position.y = 0.35;
+        sBase.castShadow = true;
+        const sPillar = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.52, 4.4, 4), matStone);
+        sPillar.position.y = 2.8;
+        sPillar.rotation.y = Math.PI / 4;
+        sPillar.castShadow = true;
+        const sCap = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.7, 4), matAmber);
+        sCap.position.y = 5.3;
+        sCap.rotation.y = Math.PI / 4;
+        stambh.add(sBase, sPillar, sCap);
+        world.add(stambh);
+
+        // State Bank of India (SBI) Koregaon Bhima Landmark
+        const sbi = new THREE.Group();
+        sbi.position.set(1.5, 0, 4.0);
+        const sbiBody = new THREE.Mesh(new THREE.BoxGeometry(4.2, 2.3, 2.8), matWall);
+        sbiBody.position.y = 1.15;
+        sbiBody.castShadow = true;
+        const sbiSign = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.55, 3.0), matDeepBlue);
+        sbiSign.position.y = 2.55;
+        const sbiLogo = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.08, 8, 18), matGlass);
+        sbiLogo.position.set(0, 2.55, 1.54);
+        sbi.add(sbiBody, sbiSign, sbiLogo);
+        world.add(sbi);
+
+        // Dingraj Wadi Phata Junction & Local Road
+        const phataRoad = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.1, 14), matLocalRoad);
+        phataRoad.position.set(10.5, 0.0, 0.5);
+        phataRoad.receiveShadow = true;
+        world.add(phataRoad);
+
+        const signPost = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.2, 8), matStone);
+        signPost.position.set(8.8, 1.1, 5.6);
+        const signBoard = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.7, 0.14), matEmerald);
+        signBoard.position.set(8.8, 2.0, 5.6);
+        world.add(signPost, signBoard);
+
+        // SAHARA VYASANMUKTI KENDRA SANCTUARY PAVILION CAMPUS (centered x=16.5, z=-5.0)
+        const campus = new THREE.Group();
+        campus.position.set(16.5, 0, -5.0);
+        world.add(campus);
+
+        const cLawn = new THREE.Mesh(new THREE.BoxGeometry(15.5, 0.14, 12.0), matCampusLawn);
+        cLawn.position.set(0, 0.01, 0);
+        cLawn.receiveShadow = true;
+        campus.add(cLawn);
+
+        // Entrance Arch
+        const arch = new THREE.Group();
+        arch.position.set(-5.8, 0, 4.6);
+        const aL = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.9, 0.32), matBlue);
+        aL.position.set(-1.1, 0.95, 0);
+        const aR = aL.clone();
+        aR.position.x = 1.1;
+        const aBeam = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.42, 0.42), matEmerald);
+        aBeam.position.set(0, 2.0, 0);
+        arch.add(aL, aR, aBeam);
+        campus.add(arch);
+
+        // Wing A: Hygienic Kitchen
+        const kitchen = new THREE.Group();
+        kitchen.position.set(-3.8, 0, -3.0);
+        const kBody = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.9, 3.2), matWall);
+        kBody.position.y = 0.95;
+        kBody.castShadow = true;
+        const kRoof = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.28, 3.6), matEmerald);
+        kRoof.position.y = 2.04;
+        kRoof.castShadow = true;
+        const kWin = new THREE.Mesh(new THREE.BoxGeometry(3.0, 1.0, 0.12), matGlass);
+        kWin.position.set(0, 0.95, 1.58);
+        kitchen.add(kBody, kRoof, kWin);
+        campus.add(kitchen);
+
+        // Wing B: 2-Story Ventilated Residential Wards
+        const wards = new THREE.Group();
+        wards.position.set(3.2, 0, -2.5);
+        const wBody = new THREE.Mesh(new THREE.BoxGeometry(5.8, 3.6, 3.6), matWall);
+        wBody.position.y = 1.8;
+        wBody.castShadow = true;
+        const wBand = new THREE.Mesh(new THREE.BoxGeometry(6.0, 0.25, 3.8), matBlue);
+        wBand.position.y = 1.8;
+        const wRoof = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.3, 4.0), matDeepBlue);
+        wRoof.position.y = 3.72;
+        wRoof.castShadow = true;
+        const cV = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.72, 0.12), matEmerald);
+        cV.position.set(0, 4.1, 1.9);
+        const cH = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.22, 0.12), matEmerald);
+        cH.position.set(0, 4.1, 1.9);
+        wards.add(wBody, wBand, wRoof, cV, cH);
+        for (let fl = 0; fl < 2; fl++) {
+          for (let wx = -1.8; wx <= 1.8; wx += 1.2) {
+            const w = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.85, 0.1), matGlass);
+            w.position.set(wx, 0.9 + fl * 1.7, 1.78);
+            wards.add(w);
+          }
+        }
+        campus.add(wards);
+
+        // Wing C: Yoga Pavilion + ₹500 OPD Suite
+        const yoga = new THREE.Group();
+        yoga.position.set(3.4, 0, 2.8);
+        const yBase = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.15, 0.26, 8), matStone);
+        yBase.position.y = 0.13;
+        const yTop = new THREE.Mesh(new THREE.ConeGeometry(2.3, 0.95, 8), matEmerald);
+        yTop.position.y = 2.1;
+        yTop.castShadow = true;
+        yoga.add(yBase, yTop);
+        for (let i = 0; i < 4; i++) {
+          const a = (i * Math.PI) / 2 + Math.PI / 4;
+          const p = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.7, 6), matWood);
+          p.position.set(Math.cos(a) * 1.5, 0.95, Math.sin(a) * 1.5);
+          yoga.add(p);
+        }
+        campus.add(yoga);
+
+        const opd = new THREE.Group();
+        opd.position.set(-2.2, 0, 2.6);
+        const oBody = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.0, 2.8), matWall);
+        oBody.position.y = 1.0;
+        oBody.castShadow = true;
+        const oRoof = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.26, 3.2), matBlue);
+        oRoof.position.y = 2.12;
+        const oWin = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.1, 0.12), matGlass);
+        oWin.position.set(0, 1.0, 1.38);
+        opd.add(oBody, oRoof, oWin);
+        campus.add(opd);
+
+        // Trees
+        function addTree(parent, x, z, s) {
+          const tg = new THREE.Group();
+          tg.position.set(x, 0, z);
+          const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.12 * s, 0.18 * s, 1.1 * s, 6), matWood);
+          tr.position.y = 0.55 * s;
+          tr.castShadow = true;
+          const lf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.85 * s, 1), matLeaf);
+          lf.position.y = 1.55 * s;
+          lf.castShadow = true;
+          tg.add(tr, lf);
+          parent.add(tg);
+        }
+        [[-17, 3], [-15, -3], [-8, 12], [6, 12], [26, 4], [28, -8], [12, -13], [21, -13], [-4, -8]].forEach(([tx, tz]) => addTree(world, tx, tz, 1.1));
+        [[-6.5, -4.5], [6.6, -4.5], [6.5, 4.2]].forEach(([tx, tz]) => addTree(campus, tx, tz, 0.95));
+
+        // Ambient Translucent Healing Spheres floating gently above the valley (60% reduced on mobile)
+        const ambientCount = mobileMode ? 6 : 15;
+        const healSpheres = [];
+        const sphereGeo = new THREE.SphereGeometry(0.55, 16, 16);
+        const healBlueMat = new THREE.MeshPhysicalMaterial({ color: 0x0284C7, transparent: true, opacity: 0.18, roughness: 0.2 });
+        const healMintMat = new THREE.MeshPhysicalMaterial({ color: 0x10B981, transparent: true, opacity: 0.18, roughness: 0.2 });
+        for (let i = 0; i < ambientCount; i++) {
+          const m = new THREE.Mesh(sphereGeo, i % 2 === 0 ? healBlueMat : healMintMat);
+          m.position.set((Math.random() - 0.5) * 48 + 4, 8 + Math.random() * 6, (Math.random() - 0.5) * 26);
+          m.scale.setScalar(0.5 + Math.random() * 0.7);
+          m.userData = { baseY: m.position.y, phase: Math.random() * Math.PI * 2 };
+          scene.add(m);
+          healSpheres.push(m);
+        }
+
+        // Projected 3D Pins
+        const pins = [
+          { id: 'pin-river',   pos: new THREE.Vector3(-24, 2.8, 8) },
+          { id: 'pin-stambh',  pos: new THREE.Vector3(-12.5, 6.2, 2.2) },
+          { id: 'pin-sbi',     pos: new THREE.Vector3(1.5, 3.6, 4.0) },
+          { id: 'pin-phata',   pos: new THREE.Vector3(10.5, 2.8, 6.0) },
+          { id: 'pin-sahara',  pos: new THREE.Vector3(11.0, 3.2, -0.4) },
+          { id: 'pin-kitchen', pos: new THREE.Vector3(12.7, 3.0, -8.0) },
+          { id: 'pin-wards',   pos: new THREE.Vector3(19.7, 4.6, -7.5) },
+          { id: 'pin-yoga',    pos: new THREE.Vector3(19.9, 3.1, -2.2) }
+        ].map((p) => ({ ...p, el: document.getElementById(p.id) }));
+
+        // 5 Camera Stops with Bilingual Metadata
+        const stops = [
+          {
+            cam: new THREE.Vector3(-18, 17.5, 26),
+            look: new THREE.Vector3(-3, 1.2, 2.5),
+            visibleIds: ['pin-river', 'pin-stambh', 'pin-sbi', 'pin-sahara'],
+            activeIds: ['pin-river', 'pin-stambh'],
+            kicker_en: 'NH 753F • Pune–Nagar Highway Corridor',
+            title_en: 'Approach via Koregaon Bhima Bridge & Vijay Stambh',
+            desc_en: 'Easy 24/7 highway access from Wagholi, Kharadi & Shikrapur — turn at SBI Bank into peaceful Dingraj Wadi Phata.',
+            kicker_mr: 'NH 753F • पुणे–नगर महामार्ग मार्ग',
+            title_mr: 'कोरेगाव भीमा पूल व विजय स्तंभ मार्गे सुलभ प्रवेश',
+            desc_mr: 'वाघोली, खराडी व शिक्रापूर येथून थेट महामार्गाने SBI बँकेजवळील शांत डिंग्रजवाडी फाट्यावर पोहोचा.'
+          },
+          {
+            cam: new THREE.Vector3(1.5, 10.5, 19.5),
+            look: new THREE.Vector3(9.5, 1.5, 1.5),
+            visibleIds: ['pin-sbi', 'pin-phata', 'pin-sahara'],
+            activeIds: ['pin-sbi', 'pin-phata', 'pin-sahara'],
+            kicker_en: 'Exact Landmark Anchor • Koregaon Bhima (412216)',
+            title_en: 'Near SBI Bank → Dingraj Wadi Phata Turnoff',
+            desc_en: 'Spot SBI Bank (Gat No. 528) along Pune–Nagar Road and enter quiet green Dingrajwadi campus surroundings.',
+            kicker_mr: 'मुख्य खूण • कोरेगाव भीमा (४१२२१६)',
+            title_mr: 'SBI बँकेजवळ → डिंग्रजवाडी फाटा',
+            desc_mr: 'पुणे–नगर रोडवरील SBI बँक (गट क्र. ५२८) जवळून शांत व हरित डिंग्रजवाडी परिसरातील केंद्रात प्रवेश.'
+          },
+          {
+            cam: new THREE.Vector3(9.8, 6.2, -0.5),
+            look: new THREE.Vector3(13.0, 1.5, -7.8),
+            visibleIds: ['pin-kitchen', 'pin-wards'],
+            activeIds: ['pin-kitchen'],
+            kicker_en: 'Wing 01 • Fresh Daily Nutrition',
+            title_en: 'Hygienic Kitchen & Rotating Meal Plan',
+            desc_en: 'Warm morning breakfast variety, freshly prepared vegetarian thalis, and purified RO water supporting detox.',
+            kicker_mr: 'विभाग ०१ • ताजे व सकस अन्न',
+            title_mr: 'स्वच्छ स्वयंपाकघर व बदलता पौष्टिक आहार',
+            desc_mr: 'रोज ताजा नाश्ता, संतुलित दुपार व रात्रीचे जेवण आणि शुद्ध RO पिण्याचे पाणी.'
+          },
+          {
+            cam: new THREE.Vector3(14.5, 7.6, 5.2),
+            look: new THREE.Vector3(19.0, 2.2, -6.8),
+            visibleIds: ['pin-sahara', 'pin-wards', 'pin-kitchen'],
+            activeIds: ['pin-wards'],
+            kicker_en: 'Wing 02 • 24/7 Clinical Care',
+            title_en: 'Clean, Ventilated Wards & Medical Monitoring',
+            desc_en: 'Bright cross-ventilated rooms, sanitized bedding, daily physician rounds, and 24/7 nursing care.',
+            kicker_mr: 'विभाग ०२ • २४ तास वैद्यकीय देखरेख',
+            title_mr: 'हवेशीर स्वच्छ वॉर्ड्स व नर्सिंग सेवा',
+            desc_mr: 'दररोज निर्जंतुक केलेले वॉर्ड्स, स्वच्छ बेडिंग, डॉक्टरांची तपासणी आणि २४ तास काळजी.'
+          },
+          {
+            cam: new THREE.Vector3(24.5, 6.2, 6.8),
+            look: new THREE.Vector3(16.6, 1.6, -2.5),
+            visibleIds: ['pin-yoga', 'pin-sahara'],
+            activeIds: ['pin-yoga'],
+            kicker_en: 'Wing 03 & 04 • Mindful Healing & OPD',
+            title_en: 'Morning Yoga Courtyard & ₹500 Private OPD Suite',
+            desc_en: '6:00 AM pranayama, REBT counseling suites, and Section 86/89 Mental Healthcare Act guidance.',
+            kicker_mr: 'विभाग ०३ व ०४ • योग व ₹५०० OPD कक्ष',
+            title_mr: 'सकाळचे योग सभागृह व स्वतंत्र समुपदेशन कक्ष',
+            desc_mr: 'सकाळी ६ वाजता प्राणायाम, गोपनीय कौटुंबिक समुपदेशन आणि कायदेशीर प्रवेश मार्गदर्शन.'
+          }
+        ];
+
+        const stopBtns = document.querySelectorAll('.cam-stop-btn');
+        const tourToggleBtn = document.getElementById('toggle-3d-tour');
+        const tourToggleLabel = document.getElementById('tour-toggle-label');
+        const stageKicker = document.getElementById('stage-kicker');
+        const stageTitle = document.getElementById('stage-title');
+        const stageDesc = document.getElementById('stage-desc');
+
+        let activeStopIdx = 0;
+        let autoTour = !prefersReducedMotion();
+        let lastAutoSwitch = performance.now();
+
+        let targetCamPos = stops[0].cam.clone();
+        let targetLookPos = stops[0].look.clone();
+        const currentCamPos = stops[0].cam.clone();
+        const currentLookPos = stops[0].look.clone();
+        let userOrbitYaw = 0;
+        let userOrbitPitch = 0;
+
+        function updateStageOverlay() {
+          const st = stops[activeStopIdx];
+          if (stageKicker) stageKicker.textContent = currentLang === 'mr' ? st.kicker_mr : st.kicker_en;
+          if (stageTitle) stageTitle.textContent = currentLang === 'mr' ? st.title_mr : st.title_en;
+          if (stageDesc) stageDesc.textContent = currentLang === 'mr' ? st.desc_mr : st.desc_en;
+          stopBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-cam-stop')) === activeStopIdx));
+          });
+        }
+        updateStageOverlayRef = updateStageOverlay;
+
+        function selectStop(idx, pauseAuto) {
+          activeStopIdx = Math.max(0, Math.min(stops.length - 1, idx));
+          targetCamPos = stops[activeStopIdx].cam.clone();
+          targetLookPos = stops[activeStopIdx].look.clone();
+          userOrbitYaw = 0;
+          userOrbitPitch = 0;
+          if (pauseAuto) {
+            autoTour = false;
+            updateTourBtn();
+          }
+          updateStageOverlay();
+        }
+        focus3DStopFn = selectStop;
+
+        function updateTourBtn() {
+          if (!tourToggleBtn || !tourToggleLabel) return;
+          tourToggleBtn.setAttribute('aria-pressed', String(autoTour));
+          tourToggleLabel.textContent = autoTour ? 'Auto Tour: ON' : 'Auto Tour: PAUSED';
+        }
+
+        stopBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectStop(Number(btn.getAttribute('data-cam-stop')), true);
+          });
         });
-        const points = new THREE.Points(particleGeo, particleMat);
-        scene.add(points);
 
-        let targetMouseX = 0;
-        let targetMouseY = 0;
-        let currentMouseX = 0;
-        let currentMouseY = 0;
+        pins.forEach((p) => {
+          if (p.el) {
+            p.el.addEventListener('click', () => {
+              const targetIdx = Number(p.el.getAttribute('data-cam-jump'));
+              selectStop(targetIdx, true);
+            });
+          }
+        });
 
-        window.addEventListener('mousemove', (e) => {
-          if (isMobile() || prefersReducedMotion()) return;
-          targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-          targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        if (tourToggleBtn) {
+          tourToggleBtn.addEventListener('click', () => {
+            autoTour = !autoTour;
+            lastAutoSwitch = performance.now();
+            updateTourBtn();
+          });
+        }
+
+        // Pointer drag-to-orbit on 3D canvas
+        let dragging = false;
+        let lastX = 0;
+        let lastY = 0;
+        canvas.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          autoTour = false;
+          updateTourBtn();
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          userOrbitYaw = Math.max(-0.85, Math.min(0.85, userOrbitYaw - dx * 0.0055));
+          userOrbitPitch = Math.max(-0.22, Math.min(0.32, userOrbitPitch + dy * 0.0035));
         }, { passive: true });
+        window.addEventListener('pointerup', () => { dragging = false; });
+
+        updateStageOverlay();
+        updateTourBtn();
+
+        function projectPin(pos3d) {
+          const v = pos3d.clone().project(camera);
+          const w = container.clientWidth || 640;
+          const h = container.clientHeight || 420;
+          return {
+            x: (v.x * 0.5 + 0.5) * w,
+            y: (-v.y * 0.5 + 0.5) * h,
+            visible: v.z < 1 && v.x >= -0.95 && v.x <= 0.95 && v.y >= -0.88 && v.y <= 0.88
+          };
+        }
 
         const clock = new THREE.Clock();
         let rafId = null;
 
-        function animate() {
+        function animate(now) {
           rafId = requestAnimationFrame(animate);
-          if (prefersReducedMotion()) {
-            renderer.render(scene, camera);
-            return;
-          }
-
           const elapsed = clock.getElapsedTime();
-          const scrollRatio = Math.min(window.scrollY / 900, 1.5);
 
-          currentMouseX += (targetMouseX - currentMouseX) * 0.05;
-          currentMouseY += (targetMouseY - currentMouseY) * 0.05;
-
-          camera.position.x = currentMouseX * 1.1;
-          camera.position.y = -currentMouseY * 0.7 - scrollRatio * 1.4;
-          camera.lookAt(0, -scrollRatio * 1.1, 0);
-
-          for (let i = 0; i < floatingMeshes.length; i++) {
-            const m = floatingMeshes[i];
-            const d = m.userData;
-            m.position.y = d.baseY + Math.sin(elapsed * d.speedY + d.phase) * 0.55;
-            m.position.x = d.baseX + Math.cos(elapsed * 0.35 + d.phase) * 0.35;
-            m.rotation.x += d.rotSpeedX;
-            m.rotation.y += d.rotSpeedY;
+          if (autoTour && !prefersReducedMotion() && now - lastAutoSwitch > 3800) {
+            lastAutoSwitch = now;
+            activeStopIdx = (activeStopIdx + 1) % stops.length;
+            targetCamPos = stops[activeStopIdx].cam.clone();
+            targetLookPos = stops[activeStopIdx].look.clone();
+            updateStageOverlay();
           }
 
-          points.rotation.y = elapsed * 0.025 + currentMouseX * 0.08;
-          points.rotation.x = currentMouseY * 0.05;
+          // Smooth camera & orbit lerp
+          const offset = targetCamPos.clone().sub(targetLookPos);
+          if (Math.abs(userOrbitYaw) > 0.001 || Math.abs(userOrbitPitch) > 0.001) {
+            const cosY = Math.cos(userOrbitYaw);
+            const sinY = Math.sin(userOrbitYaw);
+            const rx = offset.x * cosY - offset.z * sinY;
+            const rz = offset.x * sinY + offset.z * cosY;
+            offset.x = rx;
+            offset.z = rz;
+            offset.y = Math.max(3.5, offset.y + userOrbitPitch * 12);
+          } else if (!prefersReducedMotion()) {
+            offset.x += Math.sin(elapsed * 0.4) * 0.45;
+          }
+
+          const desiredCam = targetLookPos.clone().add(offset);
+          currentCamPos.lerp(desiredCam, 0.065);
+          currentLookPos.lerp(targetLookPos, 0.065);
+          camera.position.copy(currentCamPos);
+          camera.lookAt(currentLookPos);
+
+          // Animate highway cars
+          if (!prefersReducedMotion()) {
+            cars.forEach((c) => {
+              const spanLen = 96;
+              const raw = c.userData.startX + c.userData.dir * elapsed * 4.2;
+              c.position.x = ((((raw + 48) % spanLen) + spanLen) % spanLen) - 48;
+            });
+            healSpheres.forEach((s) => {
+              s.position.y = s.userData.baseY + Math.sin(elapsed * 0.7 + s.userData.phase) * 0.65;
+            });
+          }
 
           renderer.render(scene, camera);
+
+          // Update projected 3D pins
+          const st = stops[activeStopIdx];
+          pins.forEach((p) => {
+            if (!p.el) return;
+            const allow = st.visibleIds.includes(p.id);
+            if (!allow) {
+              p.el.style.opacity = '0';
+              p.el.style.pointerEvents = 'none';
+              return;
+            }
+            const pr = projectPin(p.pos);
+            p.el.style.left = `${pr.x.toFixed(1)}px`;
+            p.el.style.top = `${pr.y.toFixed(1)}px`;
+            p.el.style.opacity = pr.visible ? '1' : '0';
+            p.el.style.pointerEvents = pr.visible ? 'auto' : 'none';
+            p.el.classList.toggle('active', st.activeIds.includes(p.id));
+          });
         }
 
-        // Pause rendering when hero is far offscreen or tab hidden to save GPU
-        const observer = new IntersectionObserver((entries) => {
+        // Pause WebGL loop when 3D viewport is scrolled offscreen
+        const visObs = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              if (!rafId) animate();
+              if (!rafId) rafId = requestAnimationFrame(animate);
             } else if (rafId) {
               cancelAnimationFrame(rafId);
               rafId = null;
             }
           });
         }, { threshold: 0.01 });
-        observer.observe(canvas);
-        animate();
+        visObs.observe(container);
+        rafId = requestAnimationFrame(animate);
       }
 
-      window.addEventListener('load', initThreeHero);
+      window.addEventListener('load', initCampus3D);
+
+      // Facility cards -> "View Wing in 3D Stage ↑"
+      document.querySelectorAll('.inspect-3d-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const wingIdx = Number(btn.getAttribute('data-focus-wing'));
+          if (typeof focus3DStopFn === 'function') {
+            focus3DStopFn(wingIdx, true);
+          }
+          const stage = document.getElementById('campus-3d-stage');
+          if (stage) {
+            stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+      });
 
       /* -------------------------------------------------------------- */
-      /* 5. Multi-Layer 3D Hero Stage Parallax (>= 768px)               */
+      /* 4. Multi-Layer 3D Hero Card Parallax (>= 768px)                */
       /* -------------------------------------------------------------- */
       const heroStage = document.getElementById('hero-stage');
       const heroGlassCard = document.getElementById('hero-glass-card');
@@ -2124,11 +2619,11 @@
           const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
 
           heroGlassCard.style.transform =
-            `perspective(1200px) rotateX(${(-ny * 3.2).toFixed(2)}deg) rotateY(${(nx * 3.8).toFixed(2)}deg) translateZ(18px)`;
+            `perspective(1200px) rotateX(${(-ny * 2.2).toFixed(2)}deg) rotateY(${(nx * 2.6).toFixed(2)}deg) translateZ(12px)`;
           heroTrustRibbon.style.transform =
-            `perspective(1200px) rotateX(${(-ny * 2.2).toFixed(2)}deg) rotateY(${(nx * 2.6).toFixed(2)}deg) translate3d(${(-nx * 8).toFixed(1)}px, ${(-ny * 6).toFixed(1)}px, 32px)`;
+            `perspective(1200px) rotateX(${(-ny * 1.8).toFixed(2)}deg) rotateY(${(nx * 2.2).toFixed(2)}deg) translate3d(${(-nx * 6).toFixed(1)}px, ${(-ny * 4).toFixed(1)}px, 24px)`;
           heroCtaGroup.style.transform =
-            `perspective(1200px) translate3d(${(nx * 6).toFixed(1)}px, ${(ny * 4).toFixed(1)}px, 40px)`;
+            `perspective(1200px) translate3d(${(nx * 4).toFixed(1)}px, ${(ny * 3).toFixed(1)}px, 28px)`;
         });
 
         heroStage.addEventListener('mouseleave', () => {
@@ -2139,7 +2634,7 @@
       }
 
       /* -------------------------------------------------------------- */
-      /* 6. 3D Glassmorphism Tilt Cards + Radial Specular Glare         */
+      /* 5. 3D Glassmorphism Tilt Cards + Radial Specular Glare         */
       /* -------------------------------------------------------------- */
       document.querySelectorAll('.tilt-3d-card').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
@@ -2150,10 +2645,7 @@
           const nx = (x / rect.width - 0.5) * 2;
           const ny = (y / rect.height - 0.5) * 2;
 
-          const rotX = (-ny * 6.5).toFixed(2);
-          const rotY = (nx * 6.5).toFixed(2);
-
-          card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.015, 1.015, 1.015)`;
+          card.style.transform = `perspective(1000px) rotateX(${(-ny * 6.5).toFixed(2)}deg) rotateY(${(nx * 6.5).toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
           card.style.setProperty('--glare-x', `${((x / rect.width) * 100).toFixed(1)}%`);
           card.style.setProperty('--glare-y', `${((y / rect.height) * 100).toFixed(1)}%`);
           card.style.setProperty('--glare-opacity', '1');
@@ -2166,7 +2658,7 @@
       });
 
       /* -------------------------------------------------------------- */
-      /* 7. 3D Scroll-Reveal Choreography (IntersectionObserver)        */
+      /* 6. 3D Scroll-Reveal Choreography (Jump-Scroll Safe)            */
       /* -------------------------------------------------------------- */
       const revealTargets = Array.from(document.querySelectorAll('.reveal-3d'));
 
@@ -2203,7 +2695,7 @@
       }
 
       /* -------------------------------------------------------------- */
-      /* 8. Facility Gallery Filters & Daily Routine Filters            */
+      /* 7. Facility Gallery Filters & Daily Routine Filters            */
       /* -------------------------------------------------------------- */
       const galleryBtns = document.querySelectorAll('.gallery-filter-btn');
       const facilityCards = document.querySelectorAll('.facility-card');
@@ -2234,7 +2726,7 @@
       });
 
       /* -------------------------------------------------------------- */
-      /* 9. Interactive 2-Step WhatsApp & OPD Qualifier                 */
+      /* 8. Interactive 2-Step WhatsApp & OPD Qualifier                 */
       /* -------------------------------------------------------------- */
       const state = {
         relation: 'Husband / Spouse',
@@ -2298,7 +2790,6 @@
         }
       }
 
-      // Wire "Discuss Confidentially →" buttons from Service Cards
       document.querySelectorAll('.discuss-service-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const concern = btn.getAttribute('data-select-concern');
@@ -2314,9 +2805,7 @@
           }
           showQualifierStep(1);
           const bookSection = document.getElementById('book-opd');
-          if (bookSection) {
-            bookSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
+          if (bookSection) bookSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
           if (concernBox) {
             concernBox.classList.remove('concern-highlight');
             void concernBox.offsetWidth;
@@ -2343,7 +2832,6 @@
       if (backStep1Btn) backStep1Btn.addEventListener('click', () => showQualifierStep(1));
       if (backStep1Btn2) backStep1Btn2.addEventListener('click', () => showQualifierStep(1));
 
-      // Step 2 Submission & Validation
       const step2Form = document.getElementById('qualifier-step-2');
       const errorBox = document.getElementById('form-error-box');
       const confirmPreview = document.getElementById('confirmation-preview');
@@ -2390,9 +2878,7 @@
             return;
           }
 
-          const topicLine = state.specificTopic
-            ? `\n• Specific Service: ${state.specificTopic}`
-            : '';
+          const topicLine = state.specificTopic ? `\n• Specific Service: ${state.specificTopic}` : '';
 
           const summaryMessage =
 `Namaste Sahara VyasanMukti Kendra (नमस्कार सहारा व्यसनमुक्ती केंद्र),
@@ -2426,7 +2912,7 @@
       }
 
       /* -------------------------------------------------------------- */
-      /* 10. Collapsible Packing Checklist & Accordion FAQ              */
+      /* 9. Collapsible Packing Checklist & Accordion FAQ               */
       /* -------------------------------------------------------------- */
       const packingBtn = document.getElementById('packing-toggle-btn');
       const packingPanel = document.getElementById('packing-checklist-panel');
@@ -2437,9 +2923,7 @@
           const expanded = packingBtn.getAttribute('aria-expanded') === 'true';
           packingBtn.setAttribute('aria-expanded', String(!expanded));
           packingPanel.classList.toggle('hidden', expanded);
-          if (packingChevron) {
-            packingChevron.classList.toggle('rotate-180', !expanded);
-          }
+          if (packingChevron) packingChevron.classList.toggle('rotate-180', !expanded);
         });
       }
 
