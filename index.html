@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahara VyasanMukti Kendra | 24/7 De-Addiction &amp; Psychiatric Rehab — Koregaon Bhima, Pune 412216</title>
+  <meta name="description" content="Sahara VyasanMukti Kendra (सहारा व्यसनमुक्ती केंद्र) — 24/7 Residential De-Addiction, Supervised Medical Detox, Psychiatric &amp; Psychosocial Rehabilitation at Dingraj Wadi Phata, Near SBI Bank, Pune–Nagar Road, Koregaon Bhima, Pune – 412216. Helpline: +91 81282 49063." />
+  <meta name="theme-color" content="#0284C7" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284C7'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14c-7.5 0-13.5 5.8-13.5 13 0 9.6 13.5 23 13.5 23s13.5-13.4 13.5-23c0-7.2-6-13-13.5-13zm0 18.2a5.2 5.2 0 1 1 0-10.4 5.2 5.2 0 0 1 0 10.4z' fill='%23ffffff' fill-opacity='0.95'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Poppins + Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'Noto Sans Devanagari', 'system-ui', 'sans-serif'],
+            devanagari: ['Noto Sans Devanagari', 'Poppins', 'sans-serif'],
+          },
+          colors: {
+            clinical: {
+              bg: '#F8FAFC',
+              sky: '#E0F2FE',
+              mint: '#D1FAE5',
+              blue: '#0284C7',
+              deep: '#0369A1',
+              emerald: '#059669',
+              slate: '#0F172A',
+              body: '#334155',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js CDN (UMD build for universal execution) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg-clinical: #F8FAFC;
+      --sky-tint: #E0F2FE;
+      --mint-tint: #D1FAE5;
+      --brand-blue: #0284C7;
+      --brand-blue-deep: #0369A1;
+      --brand-emerald: #059669;
+      --text-heading: #0F172A;
+      --text-body: #334155;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-clinical);
+      color: var(--text-body);
+      font-family: 'Poppins', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-clinical);
+      color: var(--text-body);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Animated Calm Clinical Mesh Backdrop */
+    .clinical-mesh-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(60% 50% at 12% 10%, rgba(224, 242, 254, 0.92) 0%, rgba(224, 242, 254, 0) 70%),
+        radial-gradient(55% 48% at 88% 16%, rgba(209, 250, 229, 0.85) 0%, rgba(209, 250, 229, 0) 72%),
+        radial-gradient(50% 45% at 75% 75%, rgba(224, 242, 254, 0.72) 0%, rgba(224, 242, 254, 0) 70%),
+        radial-gradient(45% 42% at 20% 82%, rgba(209, 250, 229, 0.68) 0%, rgba(209, 250, 229, 0) 70%),
+        #F8FAFC;
+      animation: meshDrift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes meshDrift {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.04) translate3d(-1.5%, 1%, 0); }
+      100% { transform: scale(1.02) translate3d(1.5%, -1%, 0); }
+    }
+
+    /* Frosted Glass Card Styling (Exact Blueprint Spec) */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 20px 40px -15px rgba(2, 132, 199, 0.12);
+    }
+
+    .glass-nav {
+      background: rgba(248, 250, 252, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 30px -14px rgba(15, 23, 42, 0.08);
+    }
+
+    /* 3D Tilt Card + Radial Specular Glare */
+    .tilt-3d-card {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .tilt-3d-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: var(--glare-opacity, 0);
+      background: radial-gradient(
+        circle 260px at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.22) 38%,
+        rgba(255, 255, 255, 0) 75%
+      );
+      transition: opacity 0.25s ease;
+      z-index: 3;
+    }
+
+    .tilt-3d-card:hover {
+      box-shadow: 0 28px 56px -18px rgba(2, 132, 199, 0.2);
+    }
+
+    /* 3D Multi-layer Hero Stage */
+    #hero-stage {
+      perspective: 1200px;
+    }
+
+    .hero-layer {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Extruded 3D CTA Buttons */
+    .btn-3d-emerald {
+      position: relative;
+      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow:
+        0 6px 0 #047857,
+        0 18px 34px -8px rgba(5, 150, 105, 0.45);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.2s ease;
+    }
+
+    .btn-3d-emerald:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+      box-shadow:
+        0 8px 0 #047857,
+        0 24px 40px -10px rgba(5, 150, 105, 0.55);
+    }
+
+    .btn-3d-emerald:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 2px 0 #047857,
+        0 8px 16px -6px rgba(5, 150, 105, 0.35);
+    }
+
+    .btn-3d-blue {
+      position: relative;
+      background: linear-gradient(180deg, #0EA5E9 0%, #0284C7 100%);
+      color: #ffffff;
+      box-shadow:
+        0 6px 0 #0369A1,
+        0 18px 34px -8px rgba(2, 132, 199, 0.4);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.2s ease;
+    }
+
+    .btn-3d-blue:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+      box-shadow:
+        0 8px 0 #0369A1,
+        0 24px 40px -10px rgba(2, 132, 199, 0.48);
+    }
+
+    .btn-3d-blue:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 2px 0 #0369A1,
+        0 8px 16px -6px rgba(2, 132, 199, 0.32);
+    }
+
+    /* 3D Scroll-Reveal Choreography */
+    .reveal-3d {
+      opacity: 0;
+      transform: translateY(36px) rotateX(8deg);
+      transform-origin: center top;
+      transition:
+        opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .reveal-3d.is-visible {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg);
+    }
+
+    /* Floating WhatsApp 3D Levitation */
+    @keyframes floatLevitate {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+
+    .wa-levitate {
+      animation: floatLevitate 3.6s ease-in-out infinite;
+    }
+
+    /* Subtle pulse for 24/7 dot */
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.35); opacity: 0.45; }
+    }
+
+    .status-pulse {
+      animation: softPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Interactive Option Pill Selection */
+    .choice-pill {
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .choice-pill[aria-pressed="true"] {
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      color: #ffffff;
+      border-color: #0284C7;
+      box-shadow: 0 10px 22px -8px rgba(2, 132, 199, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .choice-pill-emerald[aria-pressed="true"] {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #ffffff;
+      border-color: #059669;
+      box-shadow: 0 10px 22px -8px rgba(5, 150, 105, 0.45);
+      transform: translateY(-1px);
+    }
+
+    /* Highlight ring when jumping from service card */
+    @keyframes concernFlash {
+      0% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(2, 132, 199, 0.18); }
+      100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0); }
+    }
+
+    .concern-highlight {
+      animation: concernFlash 1.4s ease-out;
+    }
+
+    /* Accordion smooth reveal */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .accordion-item[data-open="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Three.js Canvas Overlay */
+    #hero-three-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Mobile Fallback & Reduced Motion */
+    @media (max-width: 767px) {
+      .tilt-3d-card::after {
+        display: none;
+      }
+      .tilt-3d-card:active {
+        transform: scale(0.97) !important;
+      }
+      body {
+        padding-bottom: 72px; /* space for sticky bottom mobile bar */
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .clinical-mesh-bg,
+      .wa-levitate,
+      .status-pulse {
+        animation: none !important;
+      }
+      .reveal-3d {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .tilt-3d-card,
+      .hero-layer {
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-sky-200 selection:text-slate-900">
+
+  <!-- Calm Clinical Mesh Background -->
+  <div class="clinical-mesh-bg" aria-hidden="true"></div>
+
+  <!-- ================================================================== -->
+  <!-- SECTION 1: STICKY GLASSMORPHISM NAVBAR                             -->
+  <!-- ================================================================== -->
+  <header class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-2 sm:gap-3">
+        <!-- Brand Mark -->
+        <a href="#top" class="flex items-center gap-2 sm:gap-3 group min-w-0 flex-1 lg:flex-initial">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-[#0284C7] to-[#059669] p-0.5 shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform shrink-0">
+            <div class="w-full h-full bg-white/95 rounded-[10px] flex items-center justify-center">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-[#0284C7]" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M16 4C10.5 4 6 8.3 6 13.7C6 21.1 16 28.5 16 28.5C16 28.5 26 21.1 26 13.7C26 8.3 21.5 4 16 4Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="2" />
+                <path d="M16 9.5V17.5M12 13.5H20" stroke="#059669" stroke-width="2.3" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+          <div class="leading-tight min-w-0">
+            <span class="block text-xs sm:text-base font-bold text-[#0F172A] tracking-tight truncate">
+              Sahara VyasanMukti Kendra
+            </span>
+            <span class="block text-[10px] sm:text-xs font-semibold text-[#0369A1] font-devanagari truncate">
+              सहारा व्यसनमुक्ती केंद्र • पुणे
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-[#334155]" aria-label="Primary Navigation">
+          <a href="#treatments" class="hover:text-[#0284C7] transition-colors" data-i18n="nav_treatments">Treatments</a>
+          <a href="#routine" class="hover:text-[#0284C7] transition-colors" data-i18n="nav_routine">Daily Routine</a>
+          <a href="#facility" class="hover:text-[#0284C7] transition-colors" data-i18n="nav_facility">Facility &amp; Hygiene</a>
+          <a href="#legal-admission" class="hover:text-[#0284C7] transition-colors" data-i18n="nav_legal">Legal Admission</a>
+          <a href="#book-opd" class="hover:text-[#059669] font-semibold text-[#0284C7] transition-colors" data-i18n="nav_book">Book OPD</a>
+        </nav>
+
+        <!-- Right Controls: Language Pill Toggle + 24/7 Helpline -->
+        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <!-- Interactive EN / मराठी Pill Toggle -->
+          <div class="inline-flex items-center rounded-full p-0.5 sm:p-1 bg-white/90 border border-sky-200/80 shadow-sm" role="group" aria-label="Language Switcher">
+            <button type="button" id="lang-btn-en" data-set-lang="en" class="px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all bg-[#0284C7] text-white shadow-sm">
+              EN
+            </button>
+            <button type="button" id="lang-btn-mr" data-set-lang="mr" class="px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold font-devanagari transition-all text-[#334155] hover:text-[#0284C7]">
+              मराठी
+            </button>
+          </div>
+
+          <!-- Direct 24/7 Helpline Button -->
+          <a href="tel:+918128249063" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs sm:text-sm font-semibold shadow-md shadow-sky-600/20 active:scale-95 transition-all">
+            <span class="relative flex h-2 w-2">
+              <span class="status-pulse absolute inline-flex h-full w-full rounded-full bg-emerald-300"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            <i data-lucide="phone-call" class="w-4 h-4"></i>
+            <span data-i18n="nav_helpline">24/7 Helpline</span>
+          </a>
+
+          <!-- Mobile Drawer Trigger -->
+          <button type="button" id="mobile-menu-toggle" class="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/90 border border-sky-100 text-[#0F172A] active:scale-95 transition shrink-0" aria-label="Toggle Menu" aria-expanded="false">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu-drawer" class="hidden lg:hidden pb-4 pt-2 border-t border-sky-100/80 space-y-2">
+        <div class="grid grid-cols-2 gap-2 text-sm font-medium">
+          <a href="#treatments" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/80 text-[#0F172A] hover:bg-sky-50" data-i18n="nav_treatments">Treatments</a>
+          <a href="#routine" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/80 text-[#0F172A] hover:bg-sky-50" data-i18n="nav_routine">Daily Routine</a>
+          <a href="#facility" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/80 text-[#0F172A] hover:bg-sky-50" data-i18n="nav_facility">Facility &amp; Hygiene</a>
+          <a href="#legal-admission" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/80 text-[#0F172A] hover:bg-sky-50" data-i18n="nav_legal">Legal Admission</a>
+        </div>
+        <a href="#book-opd" class="mobile-nav-link block text-center px-4 py-2.5 rounded-xl bg-[#0284C7] text-white font-semibold text-sm" data-i18n="nav_book">
+          Book OPD / Confidential Inquiry
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ================================================================== -->
+    <!-- SECTION 2: 3D PARALLAX HERO SECTION & TRUST RIBBON                 -->
+    <!-- ================================================================== -->
+    <section id="hero-stage" class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28">
+      <!-- Ambient Three.js 3D Canvas (Non-blocking behind hero content) -->
+      <canvas id="hero-three-canvas" aria-hidden="true"></canvas>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Location & 24/7 Status Pill -->
+        <div class="flex justify-center mb-6">
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm font-medium text-[#0369A1]">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="status-pulse absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#059669]"></span>
+            </span>
+            <span data-i18n="hero_badge">24/7 Residential De-Addiction &amp; Psychiatric Care • Koregaon Bhima, Pune–Nagar Road (412216)</span>
+          </div>
+        </div>
+
+        <!-- Central Frosted-Glass Hero Card (3D Parallax Layer 1) -->
+        <div id="hero-glass-card" class="hero-layer max-w-5xl mx-auto glass-card rounded-3xl p-6 sm:p-10 md:p-12 text-center shadow-2xl">
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#059669] mb-3" data-i18n="hero_eyebrow">
+            Sahara VyasanMukti Kendra • सहारा व्यसनमुक्ती केंद्र
+          </p>
+
+          <!-- Primary Bilingual Headline -->
+          <h1 id="hero-primary-headline" class="text-2xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-[#0F172A] leading-tight tracking-tight mb-4">
+            Rebuild Your Family’s Peace with Dignified Clinical Care.
+          </h1>
+
+          <!-- Companion Bilingual Emotional Headline -->
+          <p id="hero-companion-headline" class="text-lg sm:text-2xl font-semibold text-[#0369A1] font-devanagari leading-relaxed mb-5">
+            व्यसनामुळे घरातील शांतता हरवली आहे का? एक योग्य निर्णय तुमचं कुटुंब पुन्हा उभं करू शकतो.
+          </p>
+
+          <!-- Grounded Subheadline -->
+          <p class="max-w-3xl mx-auto text-sm sm:text-base lg:text-lg text-[#334155] leading-relaxed mb-8" data-i18n="hero_subheadline">
+            24/7 Confidential De-Addiction, Medical Detox &amp; Psychiatric Rehabilitation at Koregaon Bhima, Pune–Nagar Road.
+          </p>
+
+          <!-- Extruded 3D CTA Buttons (3D Parallax Layer 3) -->
+          <div id="hero-cta-group" class="hero-layer flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 mb-6">
+            <a href="https://wa.me/918128249063?text=Namaste%20Sahara%20Kendra,%20I%20need%20confidential%20guidance%20regarding%20treatment." target="_blank" rel="noopener noreferrer" class="btn-3d-emerald w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-sm sm:text-base font-bold active:scale-95">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span data-i18n="cta_whatsapp">Chat Confidentially on WhatsApp</span>
+            </a>
+
+            <a href="tel:+918128249063" class="btn-3d-blue w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-sm sm:text-base font-bold active:scale-95">
+              <i data-lucide="phone-call" class="w-5 h-5"></i>
+              <span data-i18n="cta_call">Call 24/7 Helpline: +91 81282 49063</span>
+            </a>
+          </div>
+
+          <!-- Secondary Text Link -->
+          <div class="pt-1">
+            <a href="#book-opd" class="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-[#0369A1] hover:text-[#059669] underline decoration-sky-300 underline-offset-4 transition-colors" data-i18n="cta_opd_link">
+              Start with a ₹500 Family Guidance OPD Consultation ↓
+            </a>
+          </div>
+        </div>
+
+        <!-- Floating 3D Trust Ribbon: 4 Glass Pills (3D Parallax Layer 2) -->
+        <div id="hero-trust-ribbon" class="hero-layer max-w-5xl mx-auto mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="glass-card rounded-2xl px-4 py-3.5 flex items-center gap-3 shadow-lg">
+            <div class="w-9 h-9 rounded-xl bg-sky-100 text-[#0284C7] flex items-center justify-center shrink-0">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold text-[#0F172A]" data-i18n="trust_1">Open 24/7 Emergency Support</span>
+          </div>
+
+          <div class="glass-card rounded-2xl px-4 py-3.5 flex items-center gap-3 shadow-lg">
+            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-[#059669] flex items-center justify-center shrink-0">
+              <i data-lucide="stethoscope" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold text-[#0F172A]" data-i18n="trust_2">OPD Assessment from ₹500</span>
+          </div>
+
+          <div class="glass-card rounded-2xl px-4 py-3.5 flex items-center gap-3 shadow-lg">
+            <div class="w-9 h-9 rounded-xl bg-sky-100 text-[#0369A1] flex items-center justify-center shrink-0">
+              <i data-lucide="scale" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold text-[#0F172A]" data-i18n="trust_3">Mental Healthcare Act 2017 Compliant</span>
+          </div>
+
+          <div class="glass-card rounded-2xl px-4 py-3.5 flex items-center gap-3 shadow-lg">
+            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-[#059669] flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold text-[#0F172A]" data-i18n="trust_4">100% Family Confidentiality</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 3: CORE CLINICAL SERVICES (6-CARD 3D TILT GRID)            -->
+    <!-- ================================================================== -->
+    <section id="treatments" class="py-16 sm:py-20 relative z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal-3d text-center max-w-3xl mx-auto mb-12">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-100/80 text-[#0369A1] text-xs font-bold uppercase tracking-wider mb-3" data-i18n="services_kicker">
+            Evidence-Based Clinical Care
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-[#0F172A] mb-3" data-i18n="services_title">
+            6 Core Clinical &amp; Rehabilitation Pillars
+          </h2>
+          <p class="text-sm sm:text-base text-[#334155]" data-i18n="services_subtitle">
+            Compassionate, medically supervised care tailored to individual recovery needs—from acute medical detoxification to long-term family counseling.
+          </p>
+        </div>
+
+        <!-- 3x2 Responsive 3D Tilt Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Pillar 1 -->
+          <article class="reveal-3d tilt-3d-card glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between active:scale-95" style="--reveal-delay: 40ms;">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-sky-100 text-[#0284C7] flex items-center justify-center shadow-inner">
+                  <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-50 text-[#0369A1] border border-sky-100">01 • Detox</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#0F172A] mb-1">
+                Alcohol De-Addiction &amp; Supervised Medical Detoxification
+              </h3>
+              <p class="text-sm font-semibold text-[#0284C7] font-devanagari mb-3">
+                दारू व्यसनमुक्ती व वैद्यकीय डिटॉक्स
+              </p>
+              <p class="text-sm text-[#334155] leading-relaxed mb-4">
+                Safe, physician-monitored withdrawal management for tremors, sleeplessness, liver fatigue, and alcohol dependency without abrupt unmonitored shock.
+              </p>
+              <div class="rounded-2xl bg-white/75 border border-sky-100/80 p-3 text-xs text-[#334155] mb-5">
+                <strong class="text-[#0F172A] block mb-0.5">Structured Care Approach:</strong>
+                24/7 vital monitoring, hydration &amp; nutritional replenishment, anti-craving medical review, and relapse prevention planning.
+              </div>
+            </div>
+            <button type="button" data-select-concern="Alcohol Dependence" data-concern-label="Alcohol De-Addiction & Medical Detox" class="discuss-service-btn relative z-10 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-50 hover:bg-[#0284C7] text-[#0369A1] hover:text-white font-semibold text-sm border border-sky-200/80 transition-all active:scale-95">
+              <span data-i18n="discuss_btn">Discuss Confidentially →</span>
+            </button>
+          </article>
+
+          <!-- Pillar 2 -->
+          <article class="reveal-3d tilt-3d-card glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between active:scale-95" style="--reveal-delay: 100ms;">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-[#059669] flex items-center justify-center shadow-inner">
+                  <i data-lucide="shield-plus" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-[#059669] border border-emerald-100">02 • Rehab</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#0F172A] mb-1">
+                Drug &amp; Substance Abuse Rehabilitation
+              </h3>
+              <p class="text-sm font-semibold text-[#059669] font-devanagari mb-3">
+                अमली पदार्थ व्यसनमुक्ती उपचार
+              </p>
+              <p class="text-sm text-[#334155] leading-relaxed mb-4">
+                Structured residential stabilization and recovery for cannabis, opioids, sedatives, synthetic substances, and prescription medicine dependence.
+              </p>
+              <div class="rounded-2xl bg-white/75 border border-emerald-100/80 p-3 text-xs text-[#334155] mb-5">
+                <strong class="text-[#0F172A] block mb-0.5">Structured Care Approach:</strong>
+                Medically supervised stabilization, trigger &amp; craving conditioning therapy, structured daily routine, and peer-support groups.
+              </div>
+            </div>
+            <button type="button" data-select-concern="Drug / Substance Abuse" data-concern-label="Drug & Substance Abuse Rehabilitation" class="discuss-service-btn relative z-10 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-50 hover:bg-[#059669] text-[#059669] hover:text-white font-semibold text-sm border border-emerald-200/80 transition-all active:scale-95">
+              <span data-i18n="discuss_btn">Discuss Confidentially →</span>
+            </button>
+          </article>
+
+          <!-- Pillar 3 -->
+          <article class="reveal-3d tilt-3d-card glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between active:scale-95" style="--reveal-delay: 160ms;">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-sky-100 text-[#0369A1] flex items-center justify-center shadow-inner">
+                  <i data-lucide="brain-circuit" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-50 text-[#0369A1] border border-sky-100">03 • Psychiatry</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#0F172A] mb-1">
+                Psychiatric Care &amp; Neuro-Psychiatric Support
+              </h3>
+              <p class="text-sm font-semibold text-[#0284C7] font-devanagari mb-3">
+                मानसोपचार व वर्तणूक विकार उपचार
+              </p>
+              <p class="text-sm text-[#334155] leading-relaxed mb-4">
+                Dignified diagnostic evaluation and stabilization for dual-diagnosis cases, mood swings, psychosis, severe aggression, paranoia, or behavioral disturbances.
+              </p>
+              <div class="rounded-2xl bg-white/75 border border-sky-100/80 p-3 text-xs text-[#334155] mb-5">
+                <strong class="text-[#0F172A] block mb-0.5">Structured Care Approach:</strong>
+                Psychiatrist clinical rounds, calibrated medication management, continuous nursing observation, and regular family progress reviews.
+              </div>
+            </div>
+            <button type="button" data-select-concern="Psychiatric / Depression" data-concern-label="Psychiatric Care & Neuro-Psychiatric Support" class="discuss-service-btn relative z-10 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-50 hover:bg-[#0284C7] text-[#0369A1] hover:text-white font-semibold text-sm border border-sky-200/80 transition-all active:scale-95">
+              <span data-i18n="discuss_btn">Discuss Confidentially →</span>
+            </button>
+          </article>
+
+          <!-- Pillar 4 -->
+          <article class="reveal-3d tilt-3d-card glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between active:scale-95" style="--reveal-delay: 220ms;">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-[#059669] flex items-center justify-center shadow-inner">
+                  <i data-lucide="sun" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-[#059669] border border-emerald-100">04 • Counseling</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#0F172A] mb-1">
+                Depression, Anxiety &amp; Adolescent Counseling
+              </h3>
+              <p class="text-sm font-semibold text-[#059669] font-devanagari mb-3">
+                नैराश्य, चिंता व किशोरवयीन समुपदेशन
+              </p>
+              <p class="text-sm text-[#334155] leading-relaxed mb-4">
+                Empathetic psychological care for persistent sadness, panic episodes, sleep disruption, academic stress, and youth behavioral withdrawal.
+              </p>
+              <div class="rounded-2xl bg-white/75 border border-emerald-100/80 p-3 text-xs text-[#334155] mb-5">
+                <strong class="text-[#0F172A] block mb-0.5">Structured Care Approach:</strong>
+                One-on-one Cognitive Behavioral &amp; emotional resilience sessions, parent psychoeducation, and outpatient OPD follow-ups.
+              </div>
+            </div>
+            <button type="button" data-select-concern="Psychiatric / Depression" data-concern-label="Depression, Anxiety & Adolescent Counseling" class="discuss-service-btn relative z-10 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-50 hover:bg-[#059669] text-[#059669] hover:text-white font-semibold text-sm border border-emerald-200/80 transition-all active:scale-95">
+              <span data-i18n="discuss_btn">Discuss Confidentially →</span>
+            </button>
+          </article>
+
+          <!-- Pillar 5 -->
+          <article class="reveal-3d tilt-3d-card glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between active:scale-95" style="--reveal-delay: 280ms;">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-sky-100 text-[#0284C7] flex items-center justify-center shadow-inner">
+                  <i data-lucide="wind" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-50 text-[#0369A1] border border-sky-100">05 • Nicotine</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#0F172A] mb-1">
+                Tobacco, Smoking &amp; Nicotine Cessation
+              </h3>
+              <p class="text-sm font-semibold text-[#0284C7] font-devanagari mb-3">
+                तंबाखू व धूम्रपान मुक्ती उपचार
+              </p>
+              <p class="text-sm text-[#334155] leading-relaxed mb-4">
+                Practical cessation guidance for gutkha, khaini, mawa, cigarette, and vaping habits causing oral health strain, irritability, or family worry.
+              </p>
+              <div class="rounded-2xl bg-white/75 border border-sky-100/80 p-3 text-xs text-[#334155] mb-5">
+                <strong class="text-[#0F172A] block mb-0.5">Structured Care Approach:</strong>
+                Nicotine replacement evaluation, habit-loop replacement strategies, stress-coping exercises, and scheduled OPD check-ins.
+              </div>
+            </div>
+            <button type="button" data-select-concern="Tobacco / Behavioral" data-concern-label="Tobacco, Smoking & Nicotine Cessation" class="discuss-service-btn relative z-10 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-50 hover:bg-[#0284C7] text-[#0369A1] hover:text-white font-semibold text-sm border border-sky-200/80 transition-all active:scale-95">
+              <span data-i18n="discuss_btn">Discuss Confidentially →</span>
+            </button>
+          </article>
+
+          <!-- Pillar 6 -->
+          <article class="reveal-3d tilt-3d-card glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between active:scale-95" style="--reveal-delay: 340ms;">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-[#059669] flex items-center justify-center shadow-inner">
+                  <i data-lucide="users" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-[#059669] border border-emerald-100">06 • Psychotherapy</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#0F172A] mb-1">
+                Couples, Family &amp; Behavioral Psychotherapy
+              </h3>
+              <p class="text-sm font-semibold text-[#059669] font-devanagari mb-3">
+                कौटुंबिक समुपदेशन व सायकोथेरपी
+              </p>
+              <p class="text-sm text-[#334155] leading-relaxed mb-4">
+                REBT, Motivational Interviewing, and Mobile/Impulse Control therapy to rebuild trust, household communication, and healthy digital or emotional boundaries.
+              </p>
+              <div class="rounded-2xl bg-white/75 border border-emerald-100/80 p-3 text-xs text-[#334155] mb-5">
+                <strong class="text-[#0F172A] block mb-0.5">Structured Care Approach:</strong>
+                Rational Emotive Behavior Therapy (REBT), Motivational Interviewing, screen/impulse management, and guided family mediation.
+              </div>
+            </div>
+            <button type="button" data-select-concern="Tobacco / Behavioral" data-concern-label="Couples, Family & Behavioral Psychotherapy (REBT)" class="discuss-service-btn relative z-10 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-50 hover:bg-[#059669] text-[#059669] hover:text-white font-semibold text-sm border border-emerald-200/80 transition-all active:scale-95">
+              <span data-i18n="discuss_btn">Discuss Confidentially →</span>
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 4: TRANSPARENCY, HYGIENE & FACILITY TOUR                   -->
+    <!-- ================================================================== -->
+    <section id="facility" class="py-16 sm:py-20 relative z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Facility Header & Reassurance Banner -->
+        <div class="reveal-3d text-center max-w-3xl mx-auto mb-10">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100/80 text-[#059669] text-xs font-bold uppercase tracking-wider mb-3" data-i18n="facility_kicker">
+            Transparency, Hygiene &amp; Dignity
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-[#0F172A] mb-3" data-i18n="facility_title">
+            Clean Living Spaces, Fresh Daily Nutrition &amp; Respectful Care
+          </h2>
+          <p class="text-sm sm:text-base text-[#334155]" data-i18n="facility_subtitle">
+            Families deserve full clarity on where their loved one stays, what they eat, and how every hour of recovery is thoughtfully structured.
+          </p>
+        </div>
+
+        <!-- 3 Reassurance Pillars -->
+        <div class="reveal-3d grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+          <div class="glass-card rounded-2xl p-5 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-[#059669] flex items-center justify-center shrink-0">
+              <i data-lucide="utensils" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-[#0F172A]">Fresh Rotating Daily Nutrition</h3>
+              <p class="text-xs text-[#334155] mt-1">Hygienic in-house kitchen preparing warm morning breakfast variety, balanced midday thalis, evening tea, and light nutritious dinners.</p>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-[#0284C7] flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-[#0F172A]">Sanitized Wards &amp; Safe Bedding</h3>
+              <p class="text-xs text-[#334155] mt-1">Bright, cross-ventilated residential dormitories cleaned daily with fresh linen schedules and 24/7 nursing attendant visibility.</p>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-[#0369A1] flex items-center justify-center shrink-0">
+              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-[#0F172A]">Zero Harshness • Respectful Care</h3>
+              <p class="text-xs text-[#334155] mt-1">Strictly ethical clinical supervision guided by medical protocols, counseling empathy, and scheduled family communication.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Facility Gallery Filter Controls -->
+        <div class="reveal-3d flex flex-wrap items-center justify-center gap-2.5 mb-8" role="tablist" aria-label="Facility Gallery Filters">
+          <button type="button" data-gallery-filter="all" aria-pressed="true" class="gallery-filter-btn choice-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/90 border border-sky-200 text-[#334155]">
+            All Spaces (5)
+          </button>
+          <button type="button" data-gallery-filter="nutrition" aria-pressed="false" class="gallery-filter-btn choice-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/90 border border-sky-200 text-[#334155]">
+            Kitchen &amp; Nutrition
+          </button>
+          <button type="button" data-gallery-filter="living" aria-pressed="false" class="gallery-filter-btn choice-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/90 border border-sky-200 text-[#334155]">
+            Wards &amp; Living
+          </button>
+          <button type="button" data-gallery-filter="therapy" aria-pressed="false" class="gallery-filter-btn choice-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/90 border border-sky-200 text-[#334155]">
+            Counseling, Yoga &amp; Campus
+          </button>
+        </div>
+
+        <!--
+          FACILITY PHOTO SLOTS:
+          Each <img> carries a unique `data-photo-slot` attribute and an embedded styled clinical visual.
+          To replace any visual with a real center photograph later, simply replace the `src="..."` attribute on that <img>.
+        -->
+        <div id="facility-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+
+          <!-- Photo Card 1: slot-kitchen-dining -->
+          <div class="facility-card reveal-3d tilt-3d-card glass-card rounded-3xl overflow-hidden flex flex-col active:scale-95" data-category="nutrition">
+            <div class="relative aspect-[16/10] bg-gradient-to-br from-emerald-50 to-sky-50 overflow-hidden">
+              <img
+                data-photo-slot="slot-kitchen-dining"
+                alt="Hygienic Kitchen and Nutritious Rotating Meal Plan at Sahara VyasanMukti Kendra"
+                class="w-full h-full object-cover"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'%3E%3Cdefs%3E%3ClinearGradient id='bg1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ECFDF5'/%3E%3Cstop offset='100%25' stop-color='%23E0F2FE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='400' fill='url(%23bg1)'/%3E%3Crect x='48' y='44' width='544' height='220' rx='18' fill='%23FFFFFF' fill-opacity='0.88' stroke='%23BAE6FD' stroke-width='2'/%3E%3Crect x='74' y='72' width='130' height='110' rx='12' fill='%23E0F2FE'/%3E%3Crect x='224' y='72' width='190' height='110' rx='12' fill='%23D1FAE5' fill-opacity='0.65'/%3E%3Crect x='434' y='72' width='132' height='110' rx='12' fill='%23F1F5F9'/%3E%3Ccircle cx='319' cy='127' r='34' fill='%23FFFFFF' stroke='%23059669' stroke-width='3'/%3E%3Ccircle cx='307' cy='119' r='9' fill='%2310B981' fill-opacity='0.45'/%3E%3Ccircle cx='332' cy='119' r='9' fill='%230284C7' fill-opacity='0.35'/%3E%3Crect x='304' y='134' width='30' height='10' rx='5' fill='%23059669' fill-opacity='0.45'/%3E%3Crect x='90' y='210' width='460' height='26' rx='8' fill='%230284C7' fill-opacity='0.14'/%3E%3Crect x='110' y='294' width='420' height='58' rx='14' fill='%23FFFFFF' fill-opacity='0.92' stroke='%23A7F3D0' stroke-width='2'/%3E%3Ctext x='320' y='321' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='%230F172A'%3EHygienic Kitchen %26amp; Rotating Meal Plan%3C/text%3E%3Ctext x='320' y='342' text-anchor='middle' font-family='sans-serif' font-size='12' fill='%23059669'%3EFresh Morning Breakfast Variety • Balanced Vegetarian Meals • RO Water%3C/text%3E%3C/svg%3E"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#059669] text-[11px] font-bold shadow-sm border border-emerald-100">
+                Nutrition &amp; Hygiene
+              </span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[10px] font-medium backdrop-blur-sm">
+                Slot: slot-kitchen-dining
+              </span>
+            </div>
+            <div class="p-5 sm:p-6 relative z-10">
+              <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
+                Hygienic Kitchen &amp; Nutritious Rotating Meal Plan
+              </h3>
+              <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                Fresh morning breakfast variety (poha, upma, idli, sprouts, milk/tea), freshly cooked balanced lunch &amp; dinner thalis, and purified RO drinking water supporting detox recovery.
+              </p>
+            </div>
+          </div>
+
+          <!-- Photo Card 2: slot-wards -->
+          <div class="facility-card reveal-3d tilt-3d-card glass-card rounded-3xl overflow-hidden flex flex-col active:scale-95" data-category="living" style="--reveal-delay: 80ms;">
+            <div class="relative aspect-[16/10] bg-gradient-to-br from-sky-50 to-slate-50 overflow-hidden">
+              <img
+                data-photo-slot="slot-wards"
+                alt="Clean Ventilated Residential Wards and Safe Bedding"
+                class="w-full h-full object-cover"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'%3E%3Cdefs%3E%3ClinearGradient id='bg2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23E0F2FE'/%3E%3Cstop offset='100%25' stop-color='%23F8FAFC'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='400' fill='url(%23bg2)'/%3E%3Crect x='48' y='44' width='544' height='220' rx='18' fill='%23FFFFFF' fill-opacity='0.9' stroke='%23BAE6FD' stroke-width='2'/%3E%3Crect x='84' y='72' width='120' height='64' rx='8' fill='%23E0F2FE' stroke='%237DD3FC' stroke-width='2'/%3E%3Crect x='436' y='72' width='120' height='64' rx='8' fill='%23E0F2FE' stroke='%237DD3FC' stroke-width='2'/%3E%3Crect x='84' y='162' width='200' height='74' rx='10' fill='%23F1F5F9' stroke='%230284C7' stroke-width='2'/%3E%3Crect x='96' y='172' width='56' height='26' rx='6' fill='%23FFFFFF' stroke='%23BAE6FD'/%3E%3Crect x='160' y='172' width='112' height='52' rx='6' fill='%23BAE6FD' fill-opacity='0.55'/%3E%3Crect x='356' y='162' width='200' height='74' rx='10' fill='%23F1F5F9' stroke='%230284C7' stroke-width='2'/%3E%3Crect x='368' y='172' width='56' height='26' rx='6' fill='%23FFFFFF' stroke='%23BAE6FD'/%3E%3Crect x='432' y='172' width='112' height='52' rx='6' fill='%23A7F3D0' fill-opacity='0.55'/%3E%3Crect x='110' y='294' width='420' height='58' rx='14' fill='%23FFFFFF' fill-opacity='0.94' stroke='%23BAE6FD' stroke-width='2'/%3E%3Ctext x='320' y='321' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='%230F172A'%3EVentilated Residential Wards%3C/text%3E%3Ctext x='320' y='342' text-anchor='middle' font-family='sans-serif' font-size='12' fill='%230284C7'%3EDaily Sanitization • Fresh Bedding • 24/7 Attendant Supervision%3C/text%3E%3C/svg%3E"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#0284C7] text-[11px] font-bold shadow-sm border border-sky-100">
+                Wards &amp; Safety
+              </span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[10px] font-medium backdrop-blur-sm">
+                Slot: slot-wards
+              </span>
+            </div>
+            <div class="p-5 sm:p-6 relative z-10">
+              <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
+                Clean, Ventilated Residential Wards &amp; Safe Bedding
+              </h3>
+              <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                Airy, well-lit residential rooms with clean mattresses, sanitized washrooms, safe medical-observation layout, and round-the-clock nursing care.
+              </p>
+            </div>
+          </div>
+
+          <!-- Photo Card 3: slot-counseling -->
+          <div class="facility-card reveal-3d tilt-3d-card glass-card rounded-3xl overflow-hidden flex flex-col active:scale-95" data-category="therapy" style="--reveal-delay: 140ms;">
+            <div class="relative aspect-[16/10] bg-gradient-to-br from-sky-50 to-emerald-50 overflow-hidden">
+              <img
+                data-photo-slot="slot-counseling"
+                alt="Private Psychiatric and Family Counseling Suite"
+                class="w-full h-full object-cover"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'%3E%3Cdefs%3E%3ClinearGradient id='bg3' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F0F9FF'/%3E%3Cstop offset='100%25' stop-color='%23ECFDF5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='400' fill='url(%23bg3)'/%3E%3Crect x='48' y='44' width='544' height='220' rx='18' fill='%23FFFFFF' fill-opacity='0.92' stroke='%23BAE6FD' stroke-width='2'/%3E%3Crect x='110' y='140' width='150' height='84' rx='14' fill='%23D1FAE5' stroke='%23059669' stroke-width='2'/%3E%3Crect x='370' y='128' width='160' height='96' rx='14' fill='%23E0F2FE' stroke='%230284C7' stroke-width='2'/%3E%3Ccircle cx='320' cy='156' r='26' fill='%23FFFFFF' stroke='%230284C7' stroke-width='2.5'/%3E%3Cpath d='M308 156h24M320 144v24' stroke='%23059669' stroke-width='2.5' stroke-linecap='round'/%3E%3Crect x='110' y='294' width='420' height='58' rx='14' fill='%23FFFFFF' fill-opacity='0.94' stroke='%23BAE6FD' stroke-width='2'/%3E%3Ctext x='320' y='321' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='%230F172A'%3EPrivate Counseling %26amp; OPD Suite%3C/text%3E%3Ctext x='320' y='342' text-anchor='middle' font-family='sans-serif' font-size='12' fill='%230369A1'%3EConfidential Psychiatric Evaluation • Family Guidance Sessions%3C/text%3E%3C/svg%3E"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#0369A1] text-[11px] font-bold shadow-sm border border-sky-100">
+                Clinical &amp; OPD
+              </span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[10px] font-medium backdrop-blur-sm">
+                Slot: slot-counseling
+              </span>
+            </div>
+            <div class="p-5 sm:p-6 relative z-10">
+              <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
+                Private Psychiatric &amp; Family Counseling Suite
+              </h3>
+              <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                Calm, sound-insulated consultation cabin for ₹500 Family Guidance OPD assessments, confidential psychiatric evaluation, and REBT psychotherapy.
+              </p>
+            </div>
+          </div>
+
+          <!-- Photo Card 4: slot-yoga -->
+          <div class="facility-card reveal-3d tilt-3d-card glass-card rounded-3xl overflow-hidden flex flex-col active:scale-95" data-category="therapy" style="--reveal-delay: 200ms;">
+            <div class="relative aspect-[16/10] bg-gradient-to-br from-emerald-50 to-teal-50 overflow-hidden">
+              <img
+                data-photo-slot="slot-yoga"
+                alt="Morning Yoga, Meditation and Recreation Hall"
+                class="w-full h-full object-cover"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'%3E%3Cdefs%3E%3ClinearGradient id='bg4' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ECFDF5'/%3E%3Cstop offset='100%25' stop-color='%23D1FAE5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='400' fill='url(%23bg4)'/%3E%3Crect x='48' y='44' width='544' height='220' rx='18' fill='%23FFFFFF' fill-opacity='0.9' stroke='%23A7F3D0' stroke-width='2'/%3E%3Ccircle cx='320' cy='112' r='34' fill='%23D1FAE5' stroke='%23059669' stroke-width='2.5'/%3E%3Cpath d='M320 92c10 12 10 28 0 40c-10-12-10-28 0-40z' fill='%23059669' fill-opacity='0.4'/%3E%3Crect x='110' y='190' width='115' height='36' rx='10' fill='%23BAE6FD' stroke='%230284C7' stroke-width='2'/%3E%3Crect x='262' y='190' width='115' height='36' rx='10' fill='%23A7F3D0' stroke='%23059669' stroke-width='2'/%3E%3Crect x='415' y='190' width='115' height='36' rx='10' fill='%23BAE6FD' stroke='%230284C7' stroke-width='2'/%3E%3Crect x='110' y='294' width='420' height='58' rx='14' fill='%23FFFFFF' fill-opacity='0.94' stroke='%23A7F3D0' stroke-width='2'/%3E%3Ctext x='320' y='321' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='%230F172A'%3EYoga, Meditation %26amp; Recreation Hall%3C/text%3E%3Ctext x='320' y='342' text-anchor='middle' font-family='sans-serif' font-size='12' fill='%23059669'%3EMorning Pranayama • Group Therapy • Mindful Recreation%3C/text%3E%3C/svg%3E"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#059669] text-[11px] font-bold shadow-sm border border-emerald-100">
+                Mindfulness &amp; Group
+              </span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[10px] font-medium backdrop-blur-sm">
+                Slot: slot-yoga
+              </span>
+            </div>
+            <div class="p-5 sm:p-6 relative z-10">
+              <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
+                Morning Yoga, Meditation &amp; Recreation Hall
+              </h3>
+              <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                Dedicated morning hall for guided pranayama, prayer, group therapy sharing, indoor board games, and calm emotional grounding sessions.
+              </p>
+            </div>
+          </div>
+
+          <!-- Photo Card 5: slot-exterior -->
+          <div class="facility-card reveal-3d tilt-3d-card glass-card rounded-3xl overflow-hidden flex flex-col md:col-span-2 lg:col-span-2 active:scale-95" data-category="therapy" style="--reveal-delay: 260ms;">
+            <div class="relative aspect-[16/10] lg:aspect-[21/9] bg-gradient-to-br from-sky-50 to-emerald-50 overflow-hidden">
+              <img
+                data-photo-slot="slot-exterior"
+                alt="Sahara Center Campus at Dingraj Wadi Phata, Pune-Nagar Road, Koregaon Bhima"
+                class="w-full h-full object-cover"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 840 360'%3E%3Cdefs%3E%3ClinearGradient id='bg5' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23E0F2FE'/%3E%3Cstop offset='100%25' stop-color='%23D1FAE5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='840' height='360' fill='url(%23bg5)'/%3E%3Crect x='140' y='58' width='560' height='190' rx='18' fill='%23FFFFFF' fill-opacity='0.94' stroke='%230284C7' stroke-width='2.5'/%3E%3Crect x='260' y='34' width='320' height='40' rx='10' fill='%230284C7'/%3E%3Ctext x='420' y='59' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='14' fill='%23FFFFFF'%3ESAHARA VYASANMUKTI KENDRA%3C/text%3E%3Crect x='180' y='96' width='110' height='60' rx='8' fill='%23E0F2FE'/%3E%3Crect x='365' y='96' width='110' height='60' rx='8' fill='%23D1FAE5'/%3E%3Crect x='550' y='96' width='110' height='60' rx='8' fill='%23E0F2FE'/%3E%3Crect x='375' y='176' width='90' height='72' rx='8' fill='%23059669' fill-opacity='0.22' stroke='%23059669' stroke-width='2'/%3E%3Ccircle cx='92' cy='196' r='36' fill='%2310B981' fill-opacity='0.35'/%3E%3Ccircle cx='748' cy='196' r='36' fill='%2310B981' fill-opacity='0.35'/%3E%3Crect x='140' y='268' width='560' height='64' rx='14' fill='%23FFFFFF' fill-opacity='0.94' stroke='%23BAE6FD' stroke-width='2'/%3E%3Ctext x='420' y='296' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='%230F172A'%3ESahara Center Campus — Dingraj Wadi Phata, Pune–Nagar Road%3C/text%3E%3Ctext x='420' y='318' text-anchor='middle' font-family='sans-serif' font-size='12' fill='%230369A1'%3ENear SBI Bank, Koregaon Bhima, Pune – 412216 • Easy Highway Access%3C/text%3E%3C/svg%3E"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#0284C7] text-[11px] font-bold shadow-sm border border-sky-100">
+                Campus &amp; Landmark
+              </span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[10px] font-medium backdrop-blur-sm">
+                Slot: slot-exterior
+              </span>
+            </div>
+            <div class="p-5 sm:p-6 relative z-10">
+              <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
+                Sahara Center Campus — Dingraj Wadi Phata, Pune–Nagar Road
+              </h3>
+              <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                Accessible, peaceful campus located at Dingraj Wadi Phata, Near SBI Bank, Koregaon Bhima, Pune – 412216, conveniently connected for families across Wagholi, Kharadi, Shikrapur, Sanaswadi, and Ranjangaon.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Daily Resident Routine Timeline (6:00 AM to 10:00 PM) -->
+        <div id="routine" class="reveal-3d pt-4">
+          <div class="text-center max-w-3xl mx-auto mb-8">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-100/80 text-[#0369A1] text-xs font-bold uppercase tracking-wider mb-3" data-i18n="routine_kicker">
+              Structured Healing Discipline
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-[#0F172A] mb-3" data-i18n="routine_title">
+              Daily Resident Routine (6:00 AM – 10:00 PM)
+            </h3>
+            <p class="text-sm sm:text-base text-[#334155]" data-i18n="routine_subtitle">
+              A predictable, calming daily rhythm restores circadian sleep cycles, physical appetite, and emotional stability.
+            </p>
+          </div>
+
+          <!-- Routine Phase Filter Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-2 mb-7">
+            <button type="button" data-routine-filter="all" aria-pressed="true" class="routine-filter-btn choice-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white border border-sky-200 text-[#334155]">
+              Full Day Schedule
+            </button>
+            <button type="button" data-routine-filter="morning" aria-pressed="false" class="routine-filter-btn choice-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white border border-sky-200 text-[#334155]">
+              Morning Wellness
+            </button>
+            <button type="button" data-routine-filter="clinical" aria-pressed="false" class="routine-filter-btn choice-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white border border-sky-200 text-[#334155]">
+              Medical &amp; Therapy
+            </button>
+            <button type="button" data-routine-filter="evening" aria-pressed="false" class="routine-filter-btn choice-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white border border-sky-200 text-[#334155]">
+              Family &amp; Evening Rest
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- 1 -->
+            <div class="routine-card tilt-3d-card glass-card rounded-2xl p-5 active:scale-95" data-phase="morning">
+              <div class="relative z-10">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-[#059669]">06:00 AM – 07:30 AM</span>
+                  <i data-lucide="sunrise" class="w-4 h-4 text-[#059669]"></i>
+                </div>
+                <h4 class="text-sm font-bold text-[#0F172A] mb-1">Morning Yoga &amp; Prayer</h4>
+                <p class="text-xs text-[#334155] leading-relaxed">Wake-up freshening, gentle stretching, pranayama breathing, and calm morning prayer to center the mind.</p>
+              </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="routine-card tilt-3d-card glass-card rounded-2xl p-5 active:scale-95" data-phase="morning">
+              <div class="relative z-10">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-100 text-[#0284C7]">08:00 AM – 09:00 AM</span>
+                  <i data-lucide="coffee" class="w-4 h-4 text-[#0284C7]"></i>
+                </div>
+                <h4 class="text-sm font-bold text-[#0F172A] mb-1">Fresh Nutritious Breakfast</h4>
+                <p class="text-xs text-[#334155] leading-relaxed">Warm rotating morning breakfast (poha, upma, idli, sprouts, milk/tea) tailored to rebuild physical strength.</p>
+              </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="routine-card tilt-3d-card glass-card rounded-2xl p-5 active:scale-95" data-phase="clinical">
+              <div class="relative z-10">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-100 text-[#0369A1]">09:30 AM – 11:30 AM</span>
+                  <i data-lucide="stethoscope" class="w-4 h-4 text-[#0369A1]"></i>
+                </div>
+                <h4 class="text-sm font-bold text-[#0F172A] mb-1">Doctor &amp; Psychiatric Rounds</h4>
+                <p class="text-xs text-[#334155] leading-relaxed">Vitals assessment, detox symptom monitoring, psychiatric review, and scheduled morning medications.</p>
+              </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="routine-card tilt-3d-card glass-card rounded-2xl p-5 active:scale-95" data-phase="clinical">
+              <div class="relative z-10">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-[#059669]">11:30 AM – 01:00 PM</span>
+                  <i data-lucide="message-square-heart" class="w-4 h-4 text-[#059669]"></i>
+                </div>
+                <h4 class="text-sm font-bold text-[#0F172A] mb-1">Individual / Group REBT Therapy</h4>
+                <p class="text-xs text-[#334155] leading-relaxed">Guided Motivational Interviewing, REBT thought-restructuring, and relapse prevention workshops.</p>
+              </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="routine-card tilt-3d-card glass-card rounded-2xl p-5 active:scale-95" data-phase="clinical">
+              <div class="relative z-10">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-100 text-[#0284C7]">01:00 PM – 03:30 PM</span>
+                  <i data-lucide="utensils-crossed" class="w-4 h-4 text-[#0284C7]"></i>
+                </div>
+                <h4 class="text-sm font-bold text-[#0F172A] mb-1">Balanced Lunch &amp; Rest</h4>
+                <p class="text-xs text-[#334155] leading-relaxed">Fresh dal, chapati, seasonal sabzi, rice, salad, and quiet afternoon rest in cool ventilated wards.</p>
+              </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="routine-card tilt-3d-card glass-card rounded-2xl p-5 active:scale-95" data-phase="evening">
+              <div class="relative z-10">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-[#059669]">04:30 PM – 07:30 PM</span>
+                  <i data-lucide="phone-forwarded" class="w-4 h-4 text-[#059669]"></i>
+                </div>
+                <h4 class="text-sm font-bold text-[#0F172A] mb-1">Recreation &amp; Family Updates</h4>
+                <p class="text-xs text-[#334155] leading-relaxed">Evening tea, indoor recreation/activities, group reflection, and scheduled counselor updates to family members.</p>
+              </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="routine-card tilt-3d-card glass-card rounded-2xl p-5 md:col-span-2 active:scale-95" data-phase="evening">
+              <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-[#0F172A]">08:00 PM – 10:00 PM</span>
+                    <i data-lucide="moon-star" class="w-4 h-4 text-[#0369A1]"></i>
+                  </div>
+                  <h4 class="text-sm font-bold text-[#0F172A] mb-1">Wholesome Dinner &amp; Supervised Sleep</h4>
+                  <p class="text-xs text-[#334155] leading-relaxed">Freshly cooked light dinner, night clinical vitals check, calming gratitude circle, and restful sleep under 24/7 attendant supervision.</p>
+                </div>
+                <div class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-100 text-xs font-semibold text-[#0369A1]">
+                  <i data-lucide="shield" class="w-4 h-4 text-[#059669]"></i>
+                  24/7 Night Care Active
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 5: INTERACTIVE 2-STEP WHATSAPP & OPD QUALIFIER             -->
+    <!-- ================================================================== -->
+    <section id="book-opd" class="py-16 sm:py-20 relative z-10">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal-3d text-center mb-10">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100/90 text-[#059669] text-xs font-bold uppercase tracking-wider mb-3" data-i18n="form_kicker">
+            20-Second Confidential Assessment
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-[#0F172A] mb-3" data-i18n="form_title">
+            Prepare Your WhatsApp &amp; OPD Consultation Inquiry
+          </h2>
+          <p class="text-sm sm:text-base text-[#334155]" data-i18n="form_subtitle">
+            Share a few basic details privately. Your inquiry opens directly on Sahara VyasanMukti Kendra’s confidential WhatsApp desk (+91 81282 49063).
+          </p>
+        </div>
+
+        <!-- 3D Glass Interactive Qualifier Card -->
+        <div id="qualifier-card" class="reveal-3d glass-card rounded-3xl p-6 sm:p-9 shadow-2xl border border-white">
+          <!-- Step Indicator Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-sky-100">
+            <div class="flex items-center gap-2 sm:gap-3">
+              <button type="button" id="tab-step-1" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#0284C7] text-white shadow-sm transition-all">
+                <span>1</span>
+                <span data-i18n="step1_label">Care Needs</span>
+              </button>
+              <span class="text-slate-300">→</span>
+              <button type="button" id="tab-step-2" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-[#334155] border border-sky-200 transition-all">
+                <span>2</span>
+                <span data-i18n="step2_label">Confidential Contact</span>
+              </button>
+            </div>
+            <span class="text-xs font-semibold text-[#059669] bg-emerald-50 border border-emerald-100 px-3 py-1 rounded-full">
+              OPD Tariff: ₹500 onwards / session
+            </span>
+          </div>
+
+          <!-- Pre-selected Service Banner (Shown when clicked from Section 3) -->
+          <div id="focused-topic-banner" class="hidden mb-5 px-4 py-2.5 rounded-2xl bg-sky-50 border border-sky-200 text-xs sm:text-sm text-[#0369A1] flex items-center justify-between gap-2">
+            <div>
+              <strong class="font-semibold">Selected Service Topic:</strong>
+              <span id="focused-topic-text"></span>
+            </div>
+            <button type="button" id="clear-focused-topic" class="text-xs underline hover:text-[#0F172A]">Clear</button>
+          </div>
+
+          <!-- STEP 1 PANEL -->
+          <div id="qualifier-step-1" class="space-y-6">
+            <!-- Q1: Who needs support? -->
+            <div>
+              <label class="block text-sm font-bold text-[#0F172A] mb-2.5">
+                1. Who needs support? <span class="text-xs font-normal text-[#0369A1] font-devanagari">(कोणासाठी मदत हवी आहे?)</span>
+              </label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="group-relation">
+                <button type="button" data-group="relation" data-value="Husband / Spouse" aria-pressed="true" class="choice-pill px-3.5 py-2.5 rounded-xl border border-sky-200 bg-white/90 text-xs sm:text-sm font-semibold text-[#334155]">
+                  Husband / Spouse
+                </button>
+                <button type="button" data-group="relation" data-value="Son / Daughter" aria-pressed="false" class="choice-pill px-3.5 py-2.5 rounded-xl border border-sky-200 bg-white/90 text-xs sm:text-sm font-semibold text-[#334155]">
+                  Son / Daughter
+                </button>
+                <button type="button" data-group="relation" data-value="Brother / Father" aria-pressed="false" class="choice-pill px-3.5 py-2.5 rounded-xl border border-sky-200 bg-white/90 text-xs sm:text-sm font-semibold text-[#334155]">
+                  Brother / Father
+                </button>
+                <button type="button" data-group="relation" data-value="Self" aria-pressed="false" class="choice-pill px-3.5 py-2.5 rounded-xl border border-sky-200 bg-white/90 text-xs sm:text-sm font-semibold text-[#334155]">
+                  Self
+                </button>
+              </div>
+            </div>
+
+            <!-- Q2: Primary Concern -->
+            <div id="concern-selector-box" class="rounded-2xl transition-all">
+              <label class="block text-sm font-bold text-[#0F172A] mb-2.5">
+                2. Primary Concern <span class="text-xs font-normal text-[#0369A1] font-devanagari">(मुख्य समस्या)</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="group-concern">
+                <button type="button" data-group="concern" data-value="Alcohol Dependence" aria-pressed="true" class="choice-pill px-4 py-3 rounded-xl border border-sky-200 bg-white/90 text-xs sm:text-sm font-semibold text-[#334155] text-left flex items-center justify-between">
+                  <span>Alcohol Dependence</span>
+                  <span class="text-[11px] opacity-80 font-devanagari">दारू व्यसन</span>
+                </button>
+                <button type="button" data-group="concern" data-value="Drug / Substance Abuse" aria-pressed="false" class="choice-pill px-4 py-3 rounded-xl border border-sky-200 bg-white/90 text-xs sm:text-sm font-semibold text-[#334155] text-left flex items-center justify-between">
+                  <span>Drug / Substance Abuse</span>
+                  <span class="text-[11px] opacity-80 font-devanagari">अमली पदार्थ</span>
+                </button>
+                <button type="button" data-group="concern" data-value="Psychiatric / Depression" aria-pressed="false" class="choice-pill px-4 py-3 rounded-xl border border-sky-200 bg-white/90 text-xs sm:text-sm font-semibold text-[#334155] text-left flex items-center justify-between">
+                  <span>Psychiatric / Depression</span>
+                  <span class="text-[11px] opacity-80 font-devanagari">मानसोपचार / नैराश्य</span>
+                </button>
+                <button type="button" data-group="concern" data-value="Tobacco / Behavioral" aria-pressed="false" class="choice-pill px-4 py-3 rounded-xl border border-sky-200 bg-white/90 text-xs sm:text-sm font-semibold text-[#334155] text-left flex items-center justify-between">
+                  <span>Tobacco / Behavioral</span>
+                  <span class="text-[11px] opacity-80 font-devanagari">तंबाखू / समुपदेशन</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Q3: Preferred First Step -->
+            <div>
+              <label class="block text-sm font-bold text-[#0F172A] mb-2.5">
+                3. Preferred First Step <span class="text-xs font-normal text-[#0369A1] font-devanagari">(प्राधान्य दिलेली पायरी)</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="group-step-choice">
+                <button type="button" data-group="firstStep" data-value="₹500 Family Guidance OPD Visit" aria-pressed="true" class="choice-pill choice-pill-emerald px-4 py-3 rounded-xl border border-emerald-200 bg-white/90 text-xs sm:text-sm font-semibold text-[#334155] text-left">
+                  ₹500 Family Guidance OPD Visit
+                </button>
+                <button type="button" data-group="firstStep" data-value="24/7 Residential Admission Inquiry" aria-pressed="false" class="choice-pill choice-pill-emerald px-4 py-3 rounded-xl border border-emerald-200 bg-white/90 text-xs sm:text-sm font-semibold text-[#334155] text-left">
+                  24/7 Residential Admission Inquiry
+                </button>
+                <button type="button" data-group="firstStep" data-value="Confidential Callback First" aria-pressed="false" class="choice-pill choice-pill-emerald px-4 py-3 rounded-xl border border-emerald-200 bg-white/90 text-xs sm:text-sm font-semibold text-[#334155] text-left">
+                  Confidential Callback First
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-2 flex justify-end">
+              <button type="button" id="go-to-step-2" class="btn-3d-blue w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm sm:text-base font-bold active:scale-95">
+                <span data-i18n="next_step_btn">Continue to Step 2: Contact Details</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2 PANEL -->
+          <form id="qualifier-step-2" class="hidden space-y-5" novalidate>
+            <!-- Summary bar of Step 1 choices -->
+            <div class="rounded-2xl bg-sky-50/90 border border-sky-100 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-2 text-[#0F172A]">
+                <span class="font-bold text-[#0369A1]">Your Selection:</span>
+                <span id="summary-relation" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 font-medium"></span>
+                <span id="summary-concern" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 font-medium"></span>
+                <span id="summary-first-step" class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#059669] font-medium"></span>
+              </div>
+              <button type="button" id="back-to-step-1" class="text-xs font-semibold text-[#0284C7] hover:underline">
+                ← Edit Step 1
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="lead-name" class="block text-xs sm:text-sm font-bold text-[#0F172A] mb-1.5">
+                  Your Name <span class="text-rose-600">*</span>
+                </label>
+                <input id="lead-name" type="text" autocomplete="name" required placeholder="e.g., Rajesh Kulkarni" class="w-full px-4 py-3 rounded-xl bg-white border border-sky-200 focus:border-[#0284C7] focus:ring-2 focus:ring-sky-200 outline-none text-sm text-[#0F172A]" />
+              </div>
+
+              <div>
+                <label for="lead-phone" class="block text-xs sm:text-sm font-bold text-[#0F172A] mb-1.5">
+                  Mobile Number <span class="text-rose-600">*</span>
+                </label>
+                <input id="lead-phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="10-digit mobile number" maxlength="14" class="w-full px-4 py-3 rounded-xl bg-white border border-sky-200 focus:border-[#0284C7] focus:ring-2 focus:ring-sky-200 outline-none text-sm text-[#0F172A]" />
+              </div>
+            </div>
+
+            <div>
+              <label for="lead-area" class="block text-xs sm:text-sm font-bold text-[#0F172A] mb-1.5">
+                Area / Locality (Pune–Nagar Corridor) <span class="text-rose-600">*</span>
+              </label>
+              <select id="lead-area" required class="w-full px-4 py-3 rounded-xl bg-white border border-sky-200 focus:border-[#0284C7] focus:ring-2 focus:ring-sky-200 outline-none text-sm text-[#0F172A]">
+                <option value="Koregaon Bhima">Koregaon Bhima</option>
+                <option value="Wagholi">Wagholi</option>
+                <option value="Kharadi">Kharadi</option>
+                <option value="Shikrapur">Shikrapur</option>
+                <option value="Sanaswadi">Sanaswadi</option>
+                <option value="Ranjangaon">Ranjangaon</option>
+                <option value="Lonikand">Lonikand</option>
+                <option value="Other Pune Area">Other Pune Area</option>
+              </select>
+            </div>
+
+            <!-- Mandatory DPDP Act 2023 Privacy Consent Checkbox -->
+            <div class="rounded-2xl bg-slate-50/90 border border-slate-200 p-4">
+              <label for="dpdp-consent" class="flex items-start gap-3 cursor-pointer">
+                <input id="dpdp-consent" type="checkbox" class="mt-1 h-4 w-4 rounded border-sky-300 text-[#059669] focus:ring-[#059669] shrink-0" />
+                <span class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                  <strong class="text-[#0F172A]">DPDP Act 2023 Consent:</strong> I consent to Sahara VyasanMukti Kendra contacting me confidentially via WhatsApp/Call regarding my inquiry.
+                </span>
+              </label>
+            </div>
+
+            <!-- Inline Error Alert -->
+            <div id="form-error-box" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs sm:text-sm text-rose-700 font-medium" role="alert"></div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+              <button type="button" id="back-to-step-1-btn" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-[#334155] hover:bg-slate-50 transition">
+                ← Back
+              </button>
+              <button type="submit" class="btn-3d-emerald w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-sm sm:text-base font-bold active:scale-95">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span data-i18n="submit_wa_btn">Send Confidential Inquiry on WhatsApp</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- ON-SCREEN CONFIRMATION CARD -->
+          <div id="qualifier-confirmation" class="hidden space-y-5">
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-5 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-[#059669] text-white flex items-center justify-center shrink-0 shadow-md">
+                <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-[#0F172A]">Confidential WhatsApp Inquiry Ready</h3>
+                <p class="text-xs sm:text-sm text-[#334155] mt-1">
+                  Your inquiry has been prepared for Sahara VyasanMukti Kendra (+91 81282 49063). If WhatsApp did not open automatically, click the green button below.
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-sky-100 p-4">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#0369A1] mb-2">Formatted Inquiry Summary (English + Marathi)</p>
+              <pre id="confirmation-preview" class="whitespace-pre-wrap text-xs sm:text-sm text-[#0F172A] font-sans leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-100"></pre>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <a id="confirmation-wa-link" href="https://wa.me/918128249063" target="_blank" rel="noopener noreferrer" class="btn-3d-emerald inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-xs sm:text-sm font-bold text-center">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                Open WhatsApp Chat
+              </a>
+              <a href="tel:+918128249063" class="btn-3d-blue inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-xs sm:text-sm font-bold text-center">
+                <i data-lucide="phone-call" class="w-4 h-4"></i>
+                Call +91 81282 49063
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Dingraj+Wadi+Phata+Near+SBI+Bank+Pune+Nagar+Road+Koregaon+Bhima+Pune+412216" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-white border border-sky-200 text-[#0369A1] hover:bg-sky-50 text-xs sm:text-sm font-bold text-center transition">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                Directions (Koregaon Bhima)
+              </a>
+            </div>
+
+            <div class="text-center pt-1">
+              <button type="button" id="reset-qualifier-btn" class="text-xs font-semibold text-[#0284C7] hover:underline">
+                Prepare Another Confidential Inquiry
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 6: LEGAL ADMISSION TRANSPARENCY (MHA 2017) & CHECKLIST     -->
+    <!-- ================================================================== -->
+    <section id="legal-admission" class="py-16 sm:py-20 relative z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal-3d text-center max-w-3xl mx-auto mb-12">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-100/80 text-[#0369A1] text-xs font-bold uppercase tracking-wider mb-3" data-i18n="legal_kicker">
+            Mental Healthcare Act, 2017 Transparency
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-[#0F172A] mb-3" data-i18n="legal_title">
+            Lawful, Dignified Admission Pathways
+          </h2>
+          <p class="text-sm sm:text-base text-[#334155]" data-i18n="legal_subtitle">
+            Every admission follows clear legal safeguards under the Mental Healthcare Act, 2017—protecting patient dignity while supporting families during crisis.
+          </p>
+        </div>
+
+        <!-- Two Side-by-Side 3D Glass Admission Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+          <!-- Card A: Section 86 -->
+          <div class="reveal-3d tilt-3d-card glass-card rounded-3xl p-6 sm:p-8 active:scale-95">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-[#059669] text-xs font-bold">
+                  Section 86 • MHA 2017
+                </span>
+                <i data-lucide="user-check" class="w-6 h-6 text-[#059669]"></i>
+              </div>
+              <h3 class="text-xl font-bold text-[#0F172A] mb-2">
+                Voluntary / Independent Admission (Section 86)
+              </h3>
+              <p class="text-xs sm:text-sm font-semibold text-[#059669] font-devanagari mb-3">
+                स्वैच्छिक प्रवेश (कलम ८६ — मानसिक आरोग्य कायदा २०१७)
+              </p>
+              <p class="text-sm text-[#334155] leading-relaxed mb-4">
+                Designed for adults who recognize their struggle with alcohol, substance dependence, anxiety, or depression and voluntarily choose structured residential care with informed written consent.
+              </p>
+              <ul class="space-y-2 text-xs sm:text-sm text-[#334155]">
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-[#059669] mt-0.5 shrink-0"></i>
+                  <span>Full individual consent &amp; personal recovery participation.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-[#059669] mt-0.5 shrink-0"></i>
+                  <span>Clinical evaluation on arrival for tailored detox &amp; therapy schedule.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-[#059669] mt-0.5 shrink-0"></i>
+                  <span>Right to request discharge review as outlined under Section 86 norms.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Card B: Section 89 -->
+          <div class="reveal-3d tilt-3d-card glass-card rounded-3xl p-6 sm:p-8 active:scale-95" style="--reveal-delay: 100ms;">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="px-3.5 py-1 rounded-full bg-sky-100 text-[#0369A1] text-xs font-bold">
+                  Section 89 • MHA 2017
+                </span>
+                <i data-lucide="shield-alert" class="w-6 h-6 text-[#0284C7]"></i>
+              </div>
+              <h3 class="text-xl font-bold text-[#0F172A] mb-2">
+                Supported Family Admission (Section 89)
+              </h3>
+              <p class="text-xs sm:text-sm font-semibold text-[#0284C7] font-devanagari mb-3">
+                कुटुंबाच्या सहाय्याने प्रवेश (कलम ८९ — नामनिर्देशित प्रतिनिधीद्वारे)
+              </p>
+              <p class="text-sm text-[#334155] leading-relaxed mb-4">
+                Guided, lawful admission initiated by a Nominated Representative or immediate family member when severe addiction or psychiatric crisis impairs decision-making capacity or poses safety risks.
+              </p>
+              <ul class="space-y-2 text-xs sm:text-sm text-[#334155]">
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-[#0284C7] mt-0.5 shrink-0"></i>
+                  <span>Mandatory clinical assessment by qualified psychiatric professionals before admission.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-[#0284C7] mt-0.5 shrink-0"></i>
+                  <span>Written application by the Nominated Representative with valid identity documentation.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-[#0284C7] mt-0.5 shrink-0"></i>
+                  <span>Periodic clinical review and respectful transition toward voluntary recovery insight.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible "What to Bring for Admission" Checklist + Accordion FAQ -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Collapsible Packing Checklist (5 cols) -->
+          <div class="reveal-3d lg:col-span-5 glass-card rounded-3xl p-6">
+            <button type="button" id="packing-toggle-btn" aria-expanded="true" class="w-full flex items-center justify-between gap-3 text-left">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-[#059669] flex items-center justify-center shrink-0">
+                  <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-base sm:text-lg font-bold text-[#0F172A]">What to Bring for Admission</h3>
+                  <p class="text-xs text-[#334155]">Interactive family checklist (tap items to mark)</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" id="packing-chevron" class="w-5 h-5 text-[#0369A1] transition-transform rotate-180"></i>
+            </button>
+
+            <div id="packing-checklist-panel" class="mt-5 space-y-3 border-t border-sky-100 pt-4">
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-white/80 border border-sky-100 cursor-pointer hover:bg-sky-50/50 transition">
+                <input type="checkbox" class="mt-0.5 h-4 w-4 rounded text-[#059669] focus:ring-[#059669]" />
+                <span class="text-xs sm:text-sm text-[#334155]">
+                  <strong class="text-[#0F172A] block">Aadhaar / Government ID Copies</strong>
+                  Original &amp; photocopy of both the patient and the admitting family member / Nominated Representative.
+                </span>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-white/80 border border-sky-100 cursor-pointer hover:bg-sky-50/50 transition">
+                <input type="checkbox" class="mt-0.5 h-4 w-4 rounded text-[#059669] focus:ring-[#059669]" />
+                <span class="text-xs sm:text-sm text-[#334155]">
+                  <strong class="text-[#0F172A] block">Prior Medical Prescriptions &amp; Reports</strong>
+                  Any previous lab reports, discharge summaries, or ongoing diabetes/BP/psychiatric prescriptions.
+                </span>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-white/80 border border-sky-100 cursor-pointer hover:bg-sky-50/50 transition">
+                <input type="checkbox" class="mt-0.5 h-4 w-4 rounded text-[#059669] focus:ring-[#059669]" />
+                <span class="text-xs sm:text-sm text-[#334155]">
+                  <strong class="text-[#0F172A] block">Comfortable Daily Clothing</strong>
+                  5–6 sets of loose cotton daily wear, nightwear, simple slippers (no drawstrings/belts for safety).
+                </span>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-white/80 border border-sky-100 cursor-pointer hover:bg-sky-50/50 transition">
+                <input type="checkbox" class="mt-0.5 h-4 w-4 rounded text-[#059669] focus:ring-[#059669]" />
+                <span class="text-xs sm:text-sm text-[#334155]">
+                  <strong class="text-[#0F172A] block">Basic Personal Toiletries</strong>
+                  Toothbrush, mild soap, towel, comb (please avoid glass bottles, razors, or alcohol-based products).
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Accordion FAQ (7 cols) -->
+          <div class="reveal-3d lg:col-span-7 glass-card rounded-3xl p-6 space-y-3" style="--reveal-delay: 80ms;">
+            <h3 class="text-base sm:text-lg font-bold text-[#0F172A] mb-2 flex items-center gap-2">
+              <i data-lucide="help-circle" class="w-5 h-5 text-[#0284C7]"></i>
+              Frequently Asked Family Questions
+            </h3>
+
+            <!-- FAQ 1 -->
+            <div class="accordion-item rounded-2xl bg-white/85 border border-sky-100 overflow-hidden" data-open="true">
+              <button type="button" class="accordion-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left" aria-expanded="true">
+                <span class="text-sm font-bold text-[#0F172A]">1. What if the patient refuses treatment initially?</span>
+                <i data-lucide="chevron-down" class="accordion-chevron w-4 h-4 text-[#0284C7] shrink-0 transition-transform"></i>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  <div class="px-5 pb-4 text-xs sm:text-sm text-[#334155] leading-relaxed">
+                    Denial and fear of withdrawal are very common in addiction. Families can start with a ₹500 Family Guidance OPD consultation (without bringing the patient first) to learn motivational strategies. If severe dependency or crisis impairs judgment, Section 89 Supported Admission under the Mental Healthcare Act, 2017 provides a lawful, clinically assessed pathway.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="accordion-item rounded-2xl bg-white/85 border border-sky-100 overflow-hidden" data-open="false">
+              <button type="button" class="accordion-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left" aria-expanded="false">
+                <span class="text-sm font-bold text-[#0F172A]">2. Are family visits and phone updates permitted?</span>
+                <i data-lucide="chevron-down" class="accordion-chevron w-4 h-4 text-[#0284C7] shrink-0 transition-transform"></i>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  <div class="px-5 pb-4 text-xs sm:text-sm text-[#334155] leading-relaxed">
+                    Yes. During the initial medical detox stabilization window, our clinical team provides regular counselor updates to nominated family members. Once settled into routine therapy, scheduled family phone calls, visits, and joint family counseling sessions are actively encouraged as part of recovery.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="accordion-item rounded-2xl bg-white/85 border border-sky-100 overflow-hidden" data-open="false">
+              <button type="button" class="accordion-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left" aria-expanded="false">
+                <span class="text-sm font-bold text-[#0F172A]">3. Is sudden alcohol withdrawal medically supervised?</span>
+                <i data-lucide="chevron-down" class="accordion-chevron w-4 h-4 text-[#0284C7] shrink-0 transition-transform"></i>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  <div class="px-5 pb-4 text-xs sm:text-sm text-[#334155] leading-relaxed">
+                    Yes. Stopping heavy alcohol use abruptly without medical monitoring can trigger severe shaking, blood pressure fluctuations, or delirium. At Sahara VyasanMukti Kendra, withdrawal is supervised under physician &amp; psychiatric protocols with 24/7 vitals monitoring, hydration, vitamin support, and calming clinical care.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="accordion-item rounded-2xl bg-white/85 border border-sky-100 overflow-hidden" data-open="false">
+              <button type="button" class="accordion-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left" aria-expanded="false">
+                <span class="text-sm font-bold text-[#0F172A]">4. What are the OPD vs. Inpatient stay charges?</span>
+                <i data-lucide="chevron-down" class="accordion-chevron w-4 h-4 text-[#0284C7] shrink-0 transition-transform"></i>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  <div class="px-5 pb-4 text-xs sm:text-sm text-[#334155] leading-relaxed">
+                    Family Guidance &amp; Psychiatric Assessment OPD consultations start at ₹500 onwards per session. Residential inpatient rehabilitation charges depend on the level of medical detox required, room preference, and recommended duration of stay—explained transparently during your OPD or helpline inquiry with zero hidden fees.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 7: MEDICAL SUPERVISION & CLINICAL CARE TEAM                -->
+    <!-- ================================================================== -->
+    <section id="clinical-team" class="py-16 sm:py-20 relative z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal-3d text-center max-w-3xl mx-auto mb-12">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100/80 text-[#059669] text-xs font-bold uppercase tracking-wider mb-3" data-i18n="team_kicker">
+            Multidisciplinary Clinical Supervision
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-[#0F172A] mb-3" data-i18n="team_title">
+            Medical Supervision &amp; Clinical Team
+          </h2>
+          <p class="text-sm sm:text-base text-[#334155]" data-i18n="team_subtitle">
+            Coordinated medical, psychiatric, psychological, and round-the-clock nursing care structured in alignment with NMC ethical transparency standards.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Clinician 1 -->
+          <div class="reveal-3d glass-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-sky-100 text-[#0284C7] flex items-center justify-center mb-4">
+                <i data-lucide="user-round-cog" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#0284C7]">Attending Psychiatrist</span>
+              <h3 class="text-base font-bold text-[#0F172A] mt-1">
+                [Doctor Name]
+              </h3>
+              <p class="text-xs font-semibold text-[#0369A1] mt-1">
+                [Qualification: MD Psychiatry / DPM]
+              </p>
+              <p class="text-xs text-[#334155] mt-3 leading-relaxed">
+                Oversees psychiatric diagnosis, dual-diagnosis stabilization, withdrawal pharmacotherapy, and Mental Healthcare Act 2017 clinical evaluations.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sky-100 text-[11px] font-medium text-[#334155]">
+              [Maharashtra Medical Council Reg. No.]
+            </div>
+          </div>
+
+          <!-- Clinician 2 -->
+          <div class="reveal-3d glass-card rounded-3xl p-6 flex flex-col justify-between" style="--reveal-delay: 80ms;">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-[#059669] flex items-center justify-center mb-4">
+                <i data-lucide="brain" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#059669]">Clinical Psychologist / REBT Counselor</span>
+              <h3 class="text-base font-bold text-[#0F172A] mt-1">
+                [Doctor / Clinician Name]
+              </h3>
+              <p class="text-xs font-semibold text-[#059669] mt-1">
+                [Qualification: M.Phil Clinical Psychology]
+              </p>
+              <p class="text-xs text-[#334155] mt-3 leading-relaxed">
+                Conducts individual REBT sessions, Motivational Interviewing, relapse prevention training, adolescent therapy, and couples/family counseling.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-emerald-100 text-[11px] font-medium text-[#334155]">
+              [RCI / Professional Reg. No.]
+            </div>
+          </div>
+
+          <!-- Clinician 3 -->
+          <div class="reveal-3d glass-card rounded-3xl p-6 flex flex-col justify-between" style="--reveal-delay: 160ms;">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-sky-100 text-[#0369A1] flex items-center justify-center mb-4">
+                <i data-lucide="stethoscope" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#0369A1]">General Physician (24/7 Monitoring)</span>
+              <h3 class="text-base font-bold text-[#0F172A] mt-1">
+                [Doctor Name]
+              </h3>
+              <p class="text-xs font-semibold text-[#0369A1] mt-1">
+                [Qualification: MBBS]
+              </p>
+              <p class="text-xs text-[#334155] mt-3 leading-relaxed">
+                Manages physical detoxification health, blood pressure, hydration, nutritional recovery, and routine medical rounds for inpatients.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sky-100 text-[11px] font-medium text-[#334155]">
+              [Maharashtra Medical Council Reg. No.]
+            </div>
+          </div>
+
+          <!-- Clinician 4 -->
+          <div class="reveal-3d glass-card rounded-3xl p-6 flex flex-col justify-between" style="--reveal-delay: 240ms;">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-[#059669] flex items-center justify-center mb-4">
+                <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#059669]">Nursing &amp; Support Staff</span>
+              <h3 class="text-base font-bold text-[#0F172A] mt-1">
+                24/7 Care &amp; Nursing Team
+              </h3>
+              <p class="text-xs font-semibold text-[#059669] mt-1">
+                Qualified Nurses &amp; Trained Attendants
+              </p>
+              <p class="text-xs text-[#334155] mt-3 leading-relaxed">
+                Provides continuous day-and-night vitals supervision, medication administration schedules, ward hygiene oversight, and empathetic resident support.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-emerald-100 text-[11px] font-medium text-[#334155]">
+              Round-the-Clock Shift Coverage
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================================================================== -->
+  <!-- SECTION 8: FOOTER, GOOGLE MAPS & CORRIDOR COVERAGE                 -->
+  <!-- ================================================================== -->
+  <footer class="relative z-10 pt-14 pb-12 border-t border-sky-200/70 bg-white/75 backdrop-blur-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
+
+        <!-- Column 1: Center Address, Hours & Direct Contacts (5 cols) -->
+        <div class="lg:col-span-5 space-y-5">
+          <div>
+            <h2 class="text-xl font-extrabold text-[#0F172A]">Sahara VyasanMukti Kendra</h2>
+            <p class="text-sm font-bold text-[#0369A1] font-devanagari">सहारा व्यसनमुक्ती केंद्र</p>
+            <p class="text-xs text-[#334155] mt-1">24/7 Residential De-Addiction, Psychiatric &amp; Psychosocial Rehabilitation Center</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 space-y-3 text-sm text-[#334155]">
+            <div class="flex items-start gap-3">
+              <i data-lucide="map-pin" class="w-5 h-5 text-[#0284C7] mt-0.5 shrink-0"></i>
+              <div>
+                <strong class="text-[#0F172A] block text-xs uppercase tracking-wider">Verified Address</strong>
+                <span>Dingraj Wadi Phata, Near SBI Bank, Pune–Nagar Road, Koregaon Bhima, Pune – 412216, Maharashtra, India</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <i data-lucide="clock" class="w-5 h-5 text-[#059669] mt-0.5 shrink-0"></i>
+              <div>
+                <strong class="text-[#0F172A] block text-xs uppercase tracking-wider">Operating Hours</strong>
+                <span>Open 24 Hours, Monday to Sunday (Emergency &amp; Planned Admissions)</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <i data-lucide="indian-rupee" class="w-5 h-5 text-[#0284C7] mt-0.5 shrink-0"></i>
+              <div>
+                <strong class="text-[#0F172A] block text-xs uppercase tracking-wider">OPD Consultation Tariff</strong>
+                <span>₹500 onwards / session (Family Guidance &amp; Psychiatric Assessment OPD)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="tel:+918128249063" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              <i data-lucide="phone-call" class="w-4 h-4"></i>
+              +91 81282 49063
+            </a>
+            <a href="https://wa.me/918128249063?text=Namaste%20Sahara%20Kendra,%20I%20need%20confidential%20guidance%20regarding%20treatment." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              WhatsApp Helpline
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Dingraj+Wadi+Phata+Near+SBI+Bank+Pune+Nagar+Road+Koregaon+Bhima+Pune+412216" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:bg-sky-50 text-[#0369A1] text-xs sm:text-sm font-bold transition">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+              Open in Google Maps
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Embedded Google Maps (4 cols) -->
+        <div class="lg:col-span-4">
+          <div class="glass-card rounded-2xl overflow-hidden h-full flex flex-col">
+            <div class="px-4 py-2.5 bg-sky-50/90 border-b border-sky-100 flex items-center justify-between text-xs font-bold text-[#0369A1]">
+              <span>Koregaon Bhima • Pune–Nagar Road (412216)</span>
+              <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+            </div>
+            <iframe
+              title="Sahara VyasanMukti Kendra Location Map — Koregaon Bhima, Pune-Nagar Road, 412216"
+              class="w-full h-64 lg:flex-1 border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=Koregaon+Bhima+Pune+Nagar+Road+412216&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Column 3: Pune-Nagar Highway Corridor Coverage (3 cols) -->
+        <div class="lg:col-span-3">
+          <div class="glass-card rounded-2xl p-5 h-full">
+            <h3 class="text-sm font-bold text-[#0F172A] mb-2">Pune–Nagar Highway Corridor Coverage</h3>
+            <p class="text-xs text-[#334155] mb-3">
+              Serving families across East Pune &amp; the Pune–Nagar Road belt:
+            </p>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-medium">
+              <span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#0369A1] border border-sky-100">Koregaon Bhima</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#0369A1] border border-sky-100">Wagholi</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#0369A1] border border-sky-100">Kharadi</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#0369A1] border border-sky-100">Shikrapur</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#0369A1] border border-sky-100">Sanaswadi</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#0369A1] border border-sky-100">Ranjangaon MIDC</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#0369A1] border border-sky-100">Lonikand</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#0369A1] border border-sky-100">Perne</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#0369A1] border border-sky-100">Vadhu Budruk</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#0369A1] border border-sky-100">Lohegaon</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#0369A1] border border-sky-100">Vadgaon Sheri</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Medical & DPDP Act 2023 Compliance Footer Disclaimer -->
+      <div class="pt-6 border-t border-slate-200/80 text-xs text-[#334155] space-y-2 leading-relaxed">
+        <p>
+          <strong class="text-[#0F172A]">Medical &amp; Ethical Compliance Notice:</strong> Clinical information on this website is intended for educational awareness and family guidance. Every individual undergoes formal clinical and psychiatric evaluation before initiating detoxification or residential rehabilitation. Care pathways align with the Mental Healthcare Act, 2017 and NMC ethical communication norms.
+        </p>
+        <p>
+          <strong class="text-[#0F172A]">DPDP Act 2023 Data Confidentiality Notice:</strong> Sahara VyasanMukti Kendra strictly protects patient and family confidentiality. Details submitted through this website or WhatsApp inquiry tool are used solely to coordinate medical or OPD guidance upon your explicit consent and are never shared with third parties.
+        </p>
+        <p class="text-[11px] text-slate-500 pt-1">
+          © <span id="current-year">2026</span> Sahara VyasanMukti Kendra • Dingraj Wadi Phata, Near SBI Bank, Pune–Nagar Road, Koregaon Bhima, Pune – 412216.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Persistent Floating 3D WhatsApp Button (Desktop) -->
+  <a
+    href="https://wa.me/918128249063?text=Namaste%20Sahara%20Kendra,%20I%20need%20confidential%20guidance%20regarding%20treatment."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat Confidentially on WhatsApp"
+    class="hidden md:inline-flex items-center gap-2.5 fixed bottom-6 right-6 z-50 wa-levitate btn-3d-emerald px-5 py-3.5 rounded-full text-sm font-bold"
+  >
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    <span>WhatsApp 24/7</span>
+  </a>
+
+  <!-- Mobile Sticky Bottom Action Bar -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 glass-nav border-t border-sky-200 px-3 py-2.5 grid grid-cols-2 gap-2.5">
+    <a href="tel:+918128249063" class="btn-3d-blue inline-flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold active:scale-95">
+      <i data-lucide="phone-call" class="w-4 h-4"></i>
+      <span>Call 24/7</span>
+    </a>
+    <a href="https://wa.me/918128249063?text=Namaste%20Sahara%20Kendra,%20I%20need%20confidential%20guidance%20regarding%20treatment." target="_blank" rel="noopener noreferrer" class="btn-3d-emerald inline-flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold active:scale-95">
+      <i data-lucide="message-circle" class="w-4 h-4"></i>
+      <span>WhatsApp Now</span>
+    </a>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- VANILLA JAVASCRIPT: 3D ENGINE, PARALLAX, I18N & INTERACTIONS       -->
+  <!-- ================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const isMobile = () => window.innerWidth < 768;
+      const prefersReducedMotion = () =>
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* -------------------------------------------------------------- */
+      /* 1. Initialize Lucide Icons & Dynamic Year                       */
+      /* -------------------------------------------------------------- */
+      function initIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+      document.addEventListener('DOMContentLoaded', () => {
+        initIcons();
+        const yr = document.getElementById('current-year');
+        if (yr) yr.textContent = new Date().getFullYear();
+      });
+
+      /* -------------------------------------------------------------- */
+      /* 2. Mobile Navigation Drawer                                    */
+      /* -------------------------------------------------------------- */
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-menu-drawer');
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', () => {
+          const isHidden = mobileDrawer.classList.contains('hidden');
+          mobileDrawer.classList.toggle('hidden', !isHidden);
+          mobileToggle.setAttribute('aria-expanded', String(isHidden));
+        });
+        mobileDrawer.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileDrawer.classList.add('hidden');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      /* -------------------------------------------------------------- */
+      /* 3. Bilingual Language Toggle (EN / मराठी)                      */
+      /* -------------------------------------------------------------- */
+      const I18N = {
+        en: {
+          nav_treatments: 'Treatments',
+          nav_routine: 'Daily Routine',
+          nav_facility: 'Facility & Hygiene',
+          nav_legal: 'Legal Admission',
+          nav_book: 'Book OPD',
+          nav_helpline: '24/7 Helpline',
+          hero_badge: '24/7 Residential De-Addiction & Psychiatric Care • Koregaon Bhima, Pune–Nagar Road (412216)',
+          hero_eyebrow: 'Sahara VyasanMukti Kendra • सहारा व्यसनमुक्ती केंद्र',
+          hero_primary: 'Rebuild Your Family’s Peace with Dignified Clinical Care.',
+          hero_companion: 'व्यसनामुळे घरातील शांतता हरवली आहे का? एक योग्य निर्णय तुमचं कुटुंब पुन्हा उभं करू शकतो.',
+          hero_subheadline: '24/7 Confidential De-Addiction, Medical Detox & Psychiatric Rehabilitation at Koregaon Bhima, Pune–Nagar Road.',
+          cta_whatsapp: 'Chat Confidentially on WhatsApp',
+          cta_call: 'Call 24/7 Helpline: +91 81282 49063',
+          cta_opd_link: 'Start with a ₹500 Family Guidance OPD Consultation ↓',
+          trust_1: 'Open 24/7 Emergency Support',
+          trust_2: 'OPD Assessment from ₹500',
+          trust_3: 'Mental Healthcare Act 2017 Compliant',
+          trust_4: '100% Family Confidentiality',
+          services_kicker: 'Evidence-Based Clinical Care',
+          services_title: '6 Core Clinical & Rehabilitation Pillars',
+          services_subtitle: 'Compassionate, medically supervised care tailored to individual recovery needs—from acute medical detoxification to long-term family counseling.',
+          discuss_btn: 'Discuss Confidentially →',
+          facility_kicker: 'Transparency, Hygiene & Dignity',
+          facility_title: 'Clean Living Spaces, Fresh Daily Nutrition & Respectful Care',
+          facility_subtitle: 'Families deserve full clarity on where their loved one stays, what they eat, and how every hour of recovery is thoughtfully structured.',
+          routine_kicker: 'Structured Healing Discipline',
+          routine_title: 'Daily Resident Routine (6:00 AM – 10:00 PM)',
+          routine_subtitle: 'A predictable, calming daily rhythm restores circadian sleep cycles, physical appetite, and emotional stability.',
+          form_kicker: '20-Second Confidential Assessment',
+          form_title: 'Prepare Your WhatsApp & OPD Consultation Inquiry',
+          form_subtitle: 'Share a few basic details privately. Your inquiry opens directly on Sahara VyasanMukti Kendra’s confidential WhatsApp desk (+91 81282 49063).',
+          step1_label: 'Care Needs',
+          step2_label: 'Confidential Contact',
+          next_step_btn: 'Continue to Step 2: Contact Details',
+          submit_wa_btn: 'Send Confidential Inquiry on WhatsApp',
+          legal_kicker: 'Mental Healthcare Act, 2017 Transparency',
+          legal_title: 'Lawful, Dignified Admission Pathways',
+          legal_subtitle: 'Every admission follows clear legal safeguards under the Mental Healthcare Act, 2017—protecting patient dignity while supporting families during crisis.',
+          team_kicker: 'Multidisciplinary Clinical Supervision',
+          team_title: 'Medical Supervision & Clinical Team',
+          team_subtitle: 'Coordinated medical, psychiatric, psychological, and round-the-clock nursing care structured in alignment with NMC ethical transparency standards.'
+        },
+        mr: {
+          nav_treatments: 'उपचार सेवा',
+          nav_routine: 'दैनंदिन वेळापत्रक',
+          nav_facility: 'सुविधा व स्वच्छता',
+          nav_legal: 'कायदेशीर प्रवेश',
+          nav_book: 'OPD नोंदणी',
+          nav_helpline: '२४ तास हेल्पलाईन',
+          hero_badge: '२४ तास निवासी व्यसनमुक्ती व मानसोपचार केंद्र • कोरेगाव भीमा, पुणे–नगर रोड (४१२२१६)',
+          hero_eyebrow: 'सहारा व्यसनमुक्ती केंद्र • Sahara VyasanMukti Kendra',
+          hero_primary: 'व्यसनामुळे घरातील शांतता हरवली आहे का? एक योग्य निर्णय तुमचं कुटुंब पुन्हा उभं करू शकतो.',
+          hero_companion: 'Rebuild Your Family’s Peace with Dignified Clinical Care.',
+          hero_subheadline: 'कोरेगाव भीमा, पुणे–नगर रोड येथे २४ तास गोपनीय व्यसनमुक्ती, वैद्यकीय डिटॉक्स आणि मानसोपचार पुनर्वसन केंद्र.',
+          cta_whatsapp: 'WhatsApp वर गोपनीय संवाद साधा',
+          cta_call: '२४ तास हेल्पलाईन: +91 81282 49063',
+          cta_opd_link: '₹५०० फॅमिली गायडन्स OPD सल्लामसलत बुक करा ↓',
+          trust_1: '२४ तास आपत्कालीन मदत उपलब्ध',
+          trust_2: 'OPD तपासणी ₹५०० पासून सुरू',
+          trust_3: 'मानसिक आरोग्य कायदा २०१७ नुसार',
+          trust_4: 'कुटुंबाची १००% गोपनीयता',
+          services_kicker: 'वैद्यकीयदृष्ट्या प्रमाणित उपचार',
+          services_title: '६ मुख्य वैद्यकीय व पुनर्वसन सेवा',
+          services_subtitle: 'वैद्यकीय डिटॉक्सपासून ते मानसोपचार आणि कौटुंबिक समुपदेशनापर्यंत सन्मानपूर्वक व वैयक्तिक उपचार.',
+          discuss_btn: 'गोपनीय चर्चा करा →',
+          facility_kicker: 'पारदर्शकता, स्वच्छता व सन्मान',
+          facility_title: 'स्वच्छ निवास व्यवस्था, ताजे पोषक अन्न व आदरपूर्वक काळजी',
+          facility_subtitle: 'रुग्ण कुठे राहतो, रोज काय आहार दिला जातो आणि दिवसाचे वेळापत्रक कसे असते याची पूर्ण पारदर्शकता.',
+          routine_kicker: 'शिस्तबद्ध व शांत दिनचर्या',
+          routine_title: 'दैनंदिन वेळापत्रक (सकाळी ६ ते रात्री १०)',
+          routine_subtitle: 'नियमित योग, ताजे जेवण, डॉक्टर राऊंड्स व समुपदेशनामुळे झोप, भूक आणि मानसिक स्थैर्य परत येते.',
+          form_kicker: '२० सेकंदात गोपनीय माहिती',
+          form_title: 'WhatsApp व OPD सल्लामसलत चौकशी नोंदवा',
+          form_subtitle: 'प्राथमिक माहिती भरून थेट सहारा व्यसनमुक्ती केंद्राच्या गोपनीय WhatsApp डेस्कवर (+91 81282 49063) संपर्क साधा.',
+          step1_label: 'उपचार गरज',
+          step2_label: 'गोपनीय संपर्क',
+          next_step_btn: 'पुढील टप्पा २: संपर्क माहिती भरा',
+          submit_wa_btn: 'WhatsApp वर गोपनीय संदेश पाठवा',
+          legal_kicker: 'मानसिक आरोग्य कायदा, २०१७ पारदर्शकता',
+          legal_title: 'कायदेशीर व सन्मानजनक प्रवेश प्रक्रिया',
+          legal_subtitle: 'प्रत्येक प्रवेश मानसिक आरोग्य कायदा २०१७ च्या तरतुदींनुसार रुग्णाचा सन्मान जपत आणि कुटुंबाला आधार देत केला जातो.',
+          team_kicker: 'तज्ज्ञ वैद्यकीय देखरेख',
+          team_title: 'वैद्यकीय देखरेख व क्लिनिकल टीम',
+          team_subtitle: 'NMC च्या नैतिक मार्गदर्शक तत्त्वांनुसार मानसोपचारतज्ज्ञ, समुपदेशक, फिजिशियन व २४ तास नर्सिंग पथक.'
+        }
+      };
+
+      let currentLang = 'en';
+      const btnEn = document.getElementById('lang-btn-en');
+      const btnMr = document.getElementById('lang-btn-mr');
+      const heroPrimaryEl = document.getElementById('hero-primary-headline');
+      const heroCompanionEl = document.getElementById('hero-companion-headline');
+
+      function applyLanguage(lang) {
+        currentLang = lang === 'mr' ? 'mr' : 'en';
+        const dict = I18N[currentLang];
+        document.documentElement.lang = currentLang === 'mr' ? 'mr' : 'en';
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        if (heroPrimaryEl && heroCompanionEl) {
+          heroPrimaryEl.textContent = dict.hero_primary;
+          heroCompanionEl.textContent = dict.hero_companion;
+          if (currentLang === 'mr') {
+            heroPrimaryEl.classList.add('font-devanagari');
+            heroCompanionEl.classList.remove('font-devanagari');
+          } else {
+            heroPrimaryEl.classList.remove('font-devanagari');
+            heroCompanionEl.classList.add('font-devanagari');
+          }
+        }
+
+        if (btnEn && btnMr) {
+          const isMr = currentLang === 'mr';
+          btnEn.className = isMr
+            ? 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold transition-all text-[#334155] hover:text-[#0284C7]'
+            : 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold transition-all bg-[#0284C7] text-white shadow-sm';
+          btnMr.className = isMr
+            ? 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold font-devanagari transition-all bg-[#0284C7] text-white shadow-sm'
+            : 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold font-devanagari transition-all text-[#334155] hover:text-[#0284C7]';
+        }
+      }
+
+      if (btnEn) btnEn.addEventListener('click', () => applyLanguage('en'));
+      if (btnMr) btnMr.addEventListener('click', () => applyLanguage('mr'));
+
+      /* -------------------------------------------------------------- */
+      /* 4. Three.js Ambient 3D Hero Canvas                             */
+      /* -------------------------------------------------------------- */
+      function initThreeHero() {
+        const canvas = document.getElementById('hero-three-canvas');
+        if (!canvas || !window.THREE) return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            alpha: true,
+            antialias: !isMobile(),
+            powerPreference: 'high-performance'
+          });
+        } catch (err) {
+          return;
+        }
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / Math.max(canvas.clientHeight, 1), 0.1, 100);
+        camera.position.z = 16;
+
+        const mobileMode = isMobile();
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileMode ? 1.5 : 2));
+
+        function resizeCanvas() {
+          const parent = canvas.parentElement;
+          const w = parent ? parent.clientWidth : window.innerWidth;
+          const h = parent ? parent.clientHeight : window.innerHeight;
+          renderer.setSize(w, h, false);
+          camera.aspect = w / Math.max(h, 1);
+          camera.updateProjectionMatrix();
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // Soft medical illumination
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+        scene.add(ambientLight);
+
+        const blueLight = new THREE.DirectionalLight(0x0284C7, 1.1);
+        blueLight.position.set(8, 10, 10);
+        scene.add(blueLight);
+
+        const mintLight = new THREE.PointLight(0x10B981, 1.2, 35);
+        mintLight.position.set(-9, -6, 8);
+        scene.add(mintLight);
+
+        // Translucent healing materials (#0284C7 & #10B981)
+        const matBlueGlass = new THREE.MeshPhysicalMaterial({
+          color: 0x0284C7,
+          emissive: 0x0369A1,
+          emissiveIntensity: 0.12,
+          roughness: 0.16,
+          metalness: 0.05,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.1,
+          transparent: true,
+          opacity: 0.24
+        });
+
+        const matMintGlass = new THREE.MeshPhysicalMaterial({
+          color: 0x10B981,
+          emissive: 0x059669,
+          emissiveIntensity: 0.12,
+          roughness: 0.18,
+          metalness: 0.04,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.12,
+          transparent: true,
+          opacity: 0.22
+        });
+
+        const matSkyGlass = new THREE.MeshPhysicalMaterial({
+          color: 0x38BDF8,
+          roughness: 0.2,
+          metalness: 0.04,
+          clearcoat: 0.9,
+          transparent: true,
+          opacity: 0.2
+        });
+
+        // Desktop: 25 floating meshes + 50 particles; Mobile: reduced by ~60% (10 meshes + 20 particles)
+        const meshCount = mobileMode ? 10 : 25;
+        const particleCount = mobileMode ? 20 : 50;
+
+        const torusGeo = new THREE.TorusKnotGeometry(1.15, 0.34, 64, 12, 2, 3);
+        const sphereGeo = new THREE.SphereGeometry(0.65, 24, 24);
+        const icosaGeo = new THREE.IcosahedronGeometry(0.75, 1);
+
+        const floatingMeshes = [];
+        for (let i = 0; i < meshCount; i++) {
+          const mod = i % 5;
+          const geo = mod === 0 ? torusGeo : mod % 2 === 0 ? icosaGeo : sphereGeo;
+          const mat = i % 3 === 0 ? matBlueGlass : i % 3 === 1 ? matMintGlass : matSkyGlass;
+          const mesh = new THREE.Mesh(geo, mat);
+
+          const spreadX = mobileMode ? 10 : 22;
+          const spreadY = mobileMode ? 12 : 13;
+          mesh.position.set(
+            (Math.random() - 0.5) * spreadX,
+            (Math.random() - 0.5) * spreadY,
+            (Math.random() - 0.5) * 8 - 2
+          );
+
+          const scale = mod === 0 ? 0.65 + Math.random() * 0.45 : 0.35 + Math.random() * 0.75;
+          mesh.scale.setScalar(scale);
+
+          mesh.userData = {
+            baseX: mesh.position.x,
+            baseY: mesh.position.y,
+            speedX: (Math.random() - 0.5) * 0.004,
+            speedY: 0.25 + Math.random() * 0.45,
+            phase: Math.random() * Math.PI * 2,
+            rotSpeedX: (Math.random() - 0.5) * 0.006,
+            rotSpeedY: (Math.random() - 0.5) * 0.007
+          };
+          scene.add(mesh);
+          floatingMeshes.push(mesh);
+        }
+
+        // Soft glowing glass dust particles
+        const particlePositions = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+          particlePositions[i * 3] = (Math.random() - 0.5) * 26;
+          particlePositions[i * 3 + 1] = (Math.random() - 0.5) * 16;
+          particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 10;
+        }
+        const particleGeo = new THREE.BufferGeometry();
+        particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+        const particleMat = new THREE.PointsMaterial({
+          color: 0x0284C7,
+          size: 0.14,
+          transparent: true,
+          opacity: 0.38
+        });
+        const points = new THREE.Points(particleGeo, particleMat);
+        scene.add(points);
+
+        let targetMouseX = 0;
+        let targetMouseY = 0;
+        let currentMouseX = 0;
+        let currentMouseY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+          if (isMobile() || prefersReducedMotion()) return;
+          targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+          targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        }, { passive: true });
+
+        const clock = new THREE.Clock();
+        let rafId = null;
+
+        function animate() {
+          rafId = requestAnimationFrame(animate);
+          if (prefersReducedMotion()) {
+            renderer.render(scene, camera);
+            return;
+          }
+
+          const elapsed = clock.getElapsedTime();
+          const scrollRatio = Math.min(window.scrollY / 900, 1.5);
+
+          currentMouseX += (targetMouseX - currentMouseX) * 0.05;
+          currentMouseY += (targetMouseY - currentMouseY) * 0.05;
+
+          camera.position.x = currentMouseX * 1.1;
+          camera.position.y = -currentMouseY * 0.7 - scrollRatio * 1.4;
+          camera.lookAt(0, -scrollRatio * 1.1, 0);
+
+          for (let i = 0; i < floatingMeshes.length; i++) {
+            const m = floatingMeshes[i];
+            const d = m.userData;
+            m.position.y = d.baseY + Math.sin(elapsed * d.speedY + d.phase) * 0.55;
+            m.position.x = d.baseX + Math.cos(elapsed * 0.35 + d.phase) * 0.35;
+            m.rotation.x += d.rotSpeedX;
+            m.rotation.y += d.rotSpeedY;
+          }
+
+          points.rotation.y = elapsed * 0.025 + currentMouseX * 0.08;
+          points.rotation.x = currentMouseY * 0.05;
+
+          renderer.render(scene, camera);
+        }
+
+        // Pause rendering when hero is far offscreen or tab hidden to save GPU
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              if (!rafId) animate();
+            } else if (rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+          });
+        }, { threshold: 0.01 });
+        observer.observe(canvas);
+        animate();
+      }
+
+      window.addEventListener('load', initThreeHero);
+
+      /* -------------------------------------------------------------- */
+      /* 5. Multi-Layer 3D Hero Stage Parallax (>= 768px)               */
+      /* -------------------------------------------------------------- */
+      const heroStage = document.getElementById('hero-stage');
+      const heroGlassCard = document.getElementById('hero-glass-card');
+      const heroTrustRibbon = document.getElementById('hero-trust-ribbon');
+      const heroCtaGroup = document.getElementById('hero-cta-group');
+
+      if (heroStage && heroGlassCard && heroTrustRibbon && heroCtaGroup) {
+        heroStage.addEventListener('mousemove', (e) => {
+          if (isMobile() || prefersReducedMotion()) return;
+          const rect = heroStage.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+
+          heroGlassCard.style.transform =
+            `perspective(1200px) rotateX(${(-ny * 3.2).toFixed(2)}deg) rotateY(${(nx * 3.8).toFixed(2)}deg) translateZ(18px)`;
+          heroTrustRibbon.style.transform =
+            `perspective(1200px) rotateX(${(-ny * 2.2).toFixed(2)}deg) rotateY(${(nx * 2.6).toFixed(2)}deg) translate3d(${(-nx * 8).toFixed(1)}px, ${(-ny * 6).toFixed(1)}px, 32px)`;
+          heroCtaGroup.style.transform =
+            `perspective(1200px) translate3d(${(nx * 6).toFixed(1)}px, ${(ny * 4).toFixed(1)}px, 40px)`;
+        });
+
+        heroStage.addEventListener('mouseleave', () => {
+          heroGlassCard.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+          heroTrustRibbon.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+          heroCtaGroup.style.transform = 'perspective(1200px) translateZ(0px)';
+        });
+      }
+
+      /* -------------------------------------------------------------- */
+      /* 6. 3D Glassmorphism Tilt Cards + Radial Specular Glare         */
+      /* -------------------------------------------------------------- */
+      document.querySelectorAll('.tilt-3d-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          if (isMobile() || prefersReducedMotion()) return;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const nx = (x / rect.width - 0.5) * 2;
+          const ny = (y / rect.height - 0.5) * 2;
+
+          const rotX = (-ny * 6.5).toFixed(2);
+          const rotY = (nx * 6.5).toFixed(2);
+
+          card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.015, 1.015, 1.015)`;
+          card.style.setProperty('--glare-x', `${((x / rect.width) * 100).toFixed(1)}%`);
+          card.style.setProperty('--glare-y', `${((y / rect.height) * 100).toFixed(1)}%`);
+          card.style.setProperty('--glare-opacity', '1');
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+          card.style.setProperty('--glare-opacity', '0');
+        });
+      });
+
+      /* -------------------------------------------------------------- */
+      /* 7. 3D Scroll-Reveal Choreography (IntersectionObserver)        */
+      /* -------------------------------------------------------------- */
+      const revealTargets = Array.from(document.querySelectorAll('.reveal-3d'));
+
+      function revealVisibleAndPassedElements() {
+        const thresholdY = window.innerHeight + 120;
+        revealTargets.forEach((el) => {
+          if (el.classList.contains('is-visible')) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= thresholdY) {
+            el.classList.add('is-visible');
+          }
+        });
+      }
+
+      if ('IntersectionObserver' in window && !prefersReducedMotion()) {
+        const revealObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.01, rootMargin: '80px 0px 80px 0px' }
+        );
+        revealTargets.forEach((el) => revealObserver.observe(el));
+        window.addEventListener('scroll', revealVisibleAndPassedElements, { passive: true });
+        window.addEventListener('hashchange', () => setTimeout(revealVisibleAndPassedElements, 60));
+        window.addEventListener('load', revealVisibleAndPassedElements);
+        revealVisibleAndPassedElements();
+      } else {
+        revealTargets.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      /* -------------------------------------------------------------- */
+      /* 8. Facility Gallery Filters & Daily Routine Filters            */
+      /* -------------------------------------------------------------- */
+      const galleryBtns = document.querySelectorAll('.gallery-filter-btn');
+      const facilityCards = document.querySelectorAll('.facility-card');
+
+      galleryBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-gallery-filter');
+          galleryBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          facilityCards.forEach((card) => {
+            const matches = filter === 'all' || card.getAttribute('data-category') === filter;
+            card.classList.toggle('hidden', !matches);
+          });
+        });
+      });
+
+      const routineBtns = document.querySelectorAll('.routine-filter-btn');
+      const routineCards = document.querySelectorAll('.routine-card');
+
+      routineBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-routine-filter');
+          routineBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          routineCards.forEach((card) => {
+            const matches = filter === 'all' || card.getAttribute('data-phase') === filter;
+            card.classList.toggle('hidden', !matches);
+          });
+        });
+      });
+
+      /* -------------------------------------------------------------- */
+      /* 9. Interactive 2-Step WhatsApp & OPD Qualifier                 */
+      /* -------------------------------------------------------------- */
+      const state = {
+        relation: 'Husband / Spouse',
+        concern: 'Alcohol Dependence',
+        firstStep: '₹500 Family Guidance OPD Visit',
+        specificTopic: ''
+      };
+
+      const step1Panel = document.getElementById('qualifier-step-1');
+      const step2Panel = document.getElementById('qualifier-step-2');
+      const confirmPanel = document.getElementById('qualifier-confirmation');
+      const tabStep1 = document.getElementById('tab-step-1');
+      const tabStep2 = document.getElementById('tab-step-2');
+      const focusedBanner = document.getElementById('focused-topic-banner');
+      const focusedText = document.getElementById('focused-topic-text');
+      const concernBox = document.getElementById('concern-selector-box');
+
+      function updateChoiceButtons(groupName, value) {
+        document.querySelectorAll(`[data-group="${groupName}"]`).forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.getAttribute('data-value') === value));
+        });
+      }
+
+      document.querySelectorAll('[data-group]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const group = btn.getAttribute('data-group');
+          const value = btn.getAttribute('data-value');
+          if (group && value) {
+            state[group] = value;
+            updateChoiceButtons(group, value);
+          }
+        });
+      });
+
+      function showQualifierStep(stepNum) {
+        if (!step1Panel || !step2Panel || !confirmPanel) return;
+        step1Panel.classList.toggle('hidden', stepNum !== 1);
+        step2Panel.classList.toggle('hidden', stepNum !== 2);
+        confirmPanel.classList.toggle('hidden', stepNum !== 3);
+
+        if (tabStep1 && tabStep2) {
+          if (stepNum === 1) {
+            tabStep1.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#0284C7] text-white shadow-sm transition-all';
+            tabStep2.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-[#334155] border border-sky-200 transition-all';
+          } else if (stepNum === 2) {
+            tabStep1.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-emerald-50 text-[#059669] border border-emerald-200 transition-all';
+            tabStep2.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#0284C7] text-white shadow-sm transition-all';
+          } else {
+            tabStep1.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-emerald-50 text-[#059669] border border-emerald-200 transition-all';
+            tabStep2.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow-sm transition-all';
+          }
+        }
+
+        if (stepNum === 2) {
+          const sr = document.getElementById('summary-relation');
+          const sc = document.getElementById('summary-concern');
+          const sf = document.getElementById('summary-first-step');
+          if (sr) sr.textContent = state.relation;
+          if (sc) sc.textContent = state.concern;
+          if (sf) sf.textContent = state.firstStep;
+        }
+      }
+
+      // Wire "Discuss Confidentially →" buttons from Service Cards
+      document.querySelectorAll('.discuss-service-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const concern = btn.getAttribute('data-select-concern');
+          const label = btn.getAttribute('data-concern-label') || concern;
+          if (concern) {
+            state.concern = concern;
+            state.specificTopic = label;
+            updateChoiceButtons('concern', concern);
+          }
+          if (focusedBanner && focusedText) {
+            focusedText.textContent = label;
+            focusedBanner.classList.remove('hidden');
+          }
+          showQualifierStep(1);
+          const bookSection = document.getElementById('book-opd');
+          if (bookSection) {
+            bookSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          if (concernBox) {
+            concernBox.classList.remove('concern-highlight');
+            void concernBox.offsetWidth;
+            concernBox.classList.add('concern-highlight');
+          }
+        });
+      });
+
+      const clearTopicBtn = document.getElementById('clear-focused-topic');
+      if (clearTopicBtn && focusedBanner) {
+        clearTopicBtn.addEventListener('click', () => {
+          state.specificTopic = '';
+          focusedBanner.classList.add('hidden');
+        });
+      }
+
+      const goStep2Btn = document.getElementById('go-to-step-2');
+      const backStep1Btn = document.getElementById('back-to-step-1');
+      const backStep1Btn2 = document.getElementById('back-to-step-1-btn');
+
+      if (goStep2Btn) goStep2Btn.addEventListener('click', () => showQualifierStep(2));
+      if (tabStep1) tabStep1.addEventListener('click', () => showQualifierStep(1));
+      if (tabStep2) tabStep2.addEventListener('click', () => showQualifierStep(2));
+      if (backStep1Btn) backStep1Btn.addEventListener('click', () => showQualifierStep(1));
+      if (backStep1Btn2) backStep1Btn2.addEventListener('click', () => showQualifierStep(1));
+
+      // Step 2 Submission & Validation
+      const step2Form = document.getElementById('qualifier-step-2');
+      const errorBox = document.getElementById('form-error-box');
+      const confirmPreview = document.getElementById('confirmation-preview');
+      const confirmWaLink = document.getElementById('confirmation-wa-link');
+      const resetBtn = document.getElementById('reset-qualifier-btn');
+
+      function showFormError(msg) {
+        if (!errorBox) return;
+        errorBox.textContent = msg;
+        errorBox.classList.remove('hidden');
+      }
+
+      if (step2Form) {
+        step2Form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (errorBox) errorBox.classList.add('hidden');
+
+          const nameInput = document.getElementById('lead-name');
+          const phoneInput = document.getElementById('lead-phone');
+          const areaSelect = document.getElementById('lead-area');
+          const consentCheckbox = document.getElementById('dpdp-consent');
+
+          const name = nameInput ? nameInput.value.trim() : '';
+          const rawPhone = phoneInput ? phoneInput.value.replace(/\D/g, '') : '';
+          const normalizedPhone = rawPhone.length > 10 ? rawPhone.slice(-10) : rawPhone;
+          const area = areaSelect ? areaSelect.value : 'Koregaon Bhima';
+          const consented = consentCheckbox ? consentCheckbox.checked : false;
+
+          if (name.length < 2) {
+            showFormError('Please enter your name so our clinical desk can address you respectfully.');
+            if (nameInput) nameInput.focus();
+            return;
+          }
+
+          if (!/^[6-9]\d{9}$/.test(normalizedPhone)) {
+            showFormError('Please enter a valid 10-digit Indian mobile number.');
+            if (phoneInput) phoneInput.focus();
+            return;
+          }
+
+          if (!consented) {
+            showFormError('Please tick the DPDP Act 2023 privacy consent checkbox to proceed confidentially.');
+            if (consentCheckbox) consentCheckbox.focus();
+            return;
+          }
+
+          const topicLine = state.specificTopic
+            ? `\n• Specific Service: ${state.specificTopic}`
+            : '';
+
+          const summaryMessage =
+`Namaste Sahara VyasanMukti Kendra (नमस्कार सहारा व्यसनमुक्ती केंद्र),
+मला उपचारांबाबत गोपनीय माहिती हवी आहे / I need confidential guidance:
+
+• Support For (कोणासाठी): ${state.relation}
+• Primary Concern (मुख्य समस्या): ${state.concern}${topicLine}
+• Preferred First Step (प्राधान्य): ${state.firstStep}
+• Name (नाव): ${name}
+• Mobile (मोबाईल): +91 ${normalizedPhone}
+• Area / Locality (परिसर): ${area}
+• Privacy Consent: Confirmed under DPDP Act 2023`;
+
+          const waUrl = `https://wa.me/918128249063?text=${encodeURIComponent(summaryMessage)}`;
+
+          if (confirmPreview) confirmPreview.textContent = summaryMessage;
+          if (confirmWaLink) confirmWaLink.setAttribute('href', waUrl);
+
+          showQualifierStep(3);
+          initIcons();
+
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (step2Form) step2Form.reset();
+          showQualifierStep(1);
+        });
+      }
+
+      /* -------------------------------------------------------------- */
+      /* 10. Collapsible Packing Checklist & Accordion FAQ              */
+      /* -------------------------------------------------------------- */
+      const packingBtn = document.getElementById('packing-toggle-btn');
+      const packingPanel = document.getElementById('packing-checklist-panel');
+      const packingChevron = document.getElementById('packing-chevron');
+
+      if (packingBtn && packingPanel) {
+        packingBtn.addEventListener('click', () => {
+          const expanded = packingBtn.getAttribute('aria-expanded') === 'true';
+          packingBtn.setAttribute('aria-expanded', String(!expanded));
+          packingPanel.classList.toggle('hidden', expanded);
+          if (packingChevron) {
+            packingChevron.classList.toggle('rotate-180', !expanded);
+          }
+        });
+      }
+
+      document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.accordion-item');
+          if (!item) return;
+          const isOpen = item.getAttribute('data-open') === 'true';
+          item.setAttribute('data-open', String(!isOpen));
+          trigger.setAttribute('aria-expanded', String(!isOpen));
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>
